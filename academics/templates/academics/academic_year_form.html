@@ -1,0 +1,692 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Year Form | School ERP</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: white;
+            background: #07152b;
+            overflow-x: hidden;
+            padding: 35px 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+
+        /* Animated Background */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #087cff;
+            filter: blur(180px);
+            opacity: 0.19;
+            top: -150px;
+            left: -150px;
+            z-index: -1;
+            animation: glowMove 9s infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #00d4ff;
+            filter: blur(180px);
+            opacity: 0.14;
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+            animation: glowMove 12s infinite alternate-reverse;
+        }
+
+        @keyframes glowMove {
+
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(100px, 80px);
+            }
+
+        }
+
+
+        /* Floating School Icons */
+
+        .floating-icon {
+            position: fixed;
+            color: rgba(0, 183, 255, 0.13);
+            pointer-events: none;
+            z-index: -1;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .icon-one {
+            top: 15%;
+            right: 12%;
+            font-size: 65px;
+        }
+
+        .icon-two {
+            bottom: 15%;
+            left: 8%;
+            font-size: 75px;
+            animation-delay: 2s;
+        }
+
+        .icon-three {
+            top: 65%;
+            right: 7%;
+            font-size: 45px;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(10deg);
+            }
+
+        }
+
+
+        /* Main Container */
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: auto;
+            animation: fadeUp 0.9s ease forwards;
+        }
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* Navbar */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(20px);
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #168cff, #00d4ff);
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0, 150, 255, 0.35);
+        }
+
+        .navbar-tag {
+            color: #9db4d1;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+
+        /* Heading */
+
+        .heading-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .heading-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #00d4ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .heading-section h1 span {
+            background: linear-gradient(90deg, #168cff, #00e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .heading-section p {
+            color: #91a9c7;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* Form Card */
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 23px;
+            padding: 35px;
+            backdrop-filter: blur(22px);
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.25);
+            animation: fadeUp 1s ease;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 25px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .form-header-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            color: #00d4ff;
+            background: rgba(0, 153, 255, 0.13);
+            border: 1px solid rgba(0, 153, 255, 0.2);
+            border-radius: 15px;
+        }
+
+        .form-header h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: #91a9c7;
+            font-size: 12px;
+        }
+
+
+        /* Django Form Styling */
+
+        form p {
+            margin-bottom: 23px;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        form label {
+            display: block;
+            color: #b8d0eb;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        form input:not([type="checkbox"]):not([type="radio"]),
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            background: rgba(4, 18, 39, 0.75);
+            border: 1px solid rgba(125, 170, 220, 0.22);
+            border-radius: 11px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: #00cfff;
+            box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.12),
+                        0 0 20px rgba(0, 180, 255, 0.12);
+            transform: translateY(-2px);
+        }
+
+        form input::placeholder,
+        form textarea::placeholder {
+            color: #7089a8;
+        }
+
+        form select option {
+            background: #07152b;
+            color: white;
+        }
+
+        form input[type="checkbox"],
+        form input[type="radio"] {
+            accent-color: #00cfff;
+            margin-right: 8px;
+        }
+
+        form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        form .helptext {
+            display: block;
+            color: #829bb8;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        form ul.errorlist {
+            list-style: none;
+            color: #ff8d9b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        form .errorlist li {
+            padding: 5px 0;
+        }
+
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .save-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 25px;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            border-radius: 11px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #167bff, #00d4ff);
+            box-shadow: 0 7px 25px rgba(0, 150, 255, 0.25);
+            transition: 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 180, 255, 0.45);
+        }
+
+        .save-btn i {
+            transition: 0.3s ease;
+        }
+
+        .save-btn:hover i {
+            transform: scale(1.2) rotate(-10deg);
+        }
+
+        .save-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .save-btn:hover::before {
+            left: 150%;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 22px;
+            color: #a9c6e6;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.13);
+            border-radius: 11px;
+            background: rgba(255,255,255,0.04);
+            transition: 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: white;
+            background: rgba(0, 153, 255, 0.15);
+            border-color: #168cff;
+            transform: translateY(-3px);
+        }
+
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #66809e;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 4%;
+            }
+
+            .navbar {
+                padding: 14px;
+                margin-bottom: 30px;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .navbar-tag {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            .form-card {
+                padding: 22px 17px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .back-btn {
+                width: 100%;
+            }
+
+        }
+
+
+        /* Reduced Motion Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- Floating Background Icons -->
+
+    <i class="fa-solid fa-graduation-cap floating-icon icon-one"></i>
+
+    <i class="fa-solid fa-book-open floating-icon icon-two"></i>
+
+    <i class="fa-solid fa-school floating-icon icon-three"></i>
+
+
+
+    <div class="container">
+
+
+        <!-- Navbar -->
+
+        <nav class="navbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+
+                <span>School ERP</span>
+
+            </div>
+
+            <div class="navbar-tag">
+                Academic Administration
+            </div>
+
+        </nav>
+
+
+
+        <!-- Dynamic Heading -->
+
+        <section class="heading-section">
+
+            <div class="heading-label">
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Academic Management
+
+            </div>
+
+
+            {% if academic_year %}
+
+                <h1>
+                    Edit <span>Academic Year</span>
+                </h1>
+
+                <p>
+                    Update your academic session information and maintain accurate records.
+                </p>
+
+            {% else %}
+
+                <h1>
+                    Create <span>Academic Year</span>
+                </h1>
+
+                <p>
+                    Add a new academic session to your School Management System.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+
+        <!-- Form Card -->
+
+        <div class="form-card">
+
+
+            <!-- Form Header -->
+
+            <div class="form-header">
+
+                <div class="form-header-icon">
+
+                    <i class="fa-solid fa-calendar-plus"></i>
+
+                </div>
+
+                <div>
+
+                    {% if academic_year %}
+
+                        <h3>Update Session Details</h3>
+
+                        <p>Modify the existing academic year information.</p>
+
+                    {% else %}
+
+                        <h3>Academic Session Details</h3>
+
+                        <p>Enter the required information below.</p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Django Form -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+
+                <!-- Action Buttons -->
+
+                <div class="button-group">
+
+                    <button type="submit" class="save-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        {% if academic_year %}
+                            Update Academic Year
+                        {% else %}
+                            Save Academic Year
+                        {% endif %}
+
+                    </button>
+
+
+                    <a href="{% url 'academic_year_list' %}" class="back-btn">
+
+                        <i class="fa-solid fa-arrow-left"></i>
+
+                        Back to Academic Years
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            SCHOOL ERP MANAGEMENT SYSTEM
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

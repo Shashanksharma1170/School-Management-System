@@ -1,0 +1,1113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Management | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0f2fe);
+            padding: 35px 20px;
+            overflow-x: hidden;
+            color: #1e1b4b;
+        }
+
+        /* Animated Background */
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(75px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: floatOrb 9s ease-in-out infinite alternate;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: #a78bfa;
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb2 {
+            width: 350px;
+            height: 350px;
+            background: #60a5fa;
+            bottom: -120px;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        .orb3 {
+            width: 200px;
+            height: 200px;
+            background: #c084fc;
+            top: 45%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatOrb {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(35px, -30px) scale(1.15);
+            }
+        }
+
+        /* Floating School Icons */
+
+        .floating-icon {
+            position: fixed;
+            font-size: 36px;
+            opacity: 0.16;
+            pointer-events: none;
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .icon1 {
+            top: 15%;
+            left: 5%;
+        }
+
+        .icon2 {
+            top: 70%;
+            left: 8%;
+            animation-delay: 2s;
+        }
+
+        .icon3 {
+            top: 20%;
+            right: 7%;
+            animation-delay: 1s;
+        }
+
+        .icon4 {
+            bottom: 10%;
+            right: 12%;
+            animation-delay: 3s;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-22px) rotate(10deg);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            animation: pageEnter 0.8s ease;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+
+        .hero {
+            background: linear-gradient(120deg, #1e1b4b, #3730a3, #6d28d9);
+            padding: 38px;
+            border-radius: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.25);
+            margin-bottom: 28px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: -60px;
+            top: -100px;
+            box-shadow:
+                0 0 0 25px rgba(255,255,255,0.04),
+                0 0 0 50px rgba(255,255,255,0.03);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            display: inline-block;
+            margin-bottom: 12px;
+            animation: iconBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #ddd6fe;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Main Card */
+
+        .main-card {
+            background: rgba(255,255,255,0.80);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(30,27,75,0.09);
+            margin-bottom: 25px;
+        }
+
+        /* Section Heading */
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            color: #312e81;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Step Label */
+
+        .step-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Django Messages */
+
+        .messages {
+            margin-bottom: 22px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+            font-size: 13px;
+            animation: messageEnter 0.5s ease;
+            transition: 0.4s;
+        }
+
+        @keyframes messageEnter {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message.hide {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        /* Filter Form */
+
+        .filter-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            align-items: end;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #3730a3;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #e0e7ff;
+            border-radius: 11px;
+            background: white;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            color: #374151;
+            transition: 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Buttons */
+
+        .primary-btn {
+            padding: 14px 23px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(99,102,241,0.25);
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(99,102,241,0.35);
+        }
+
+        .primary-btn:active {
+            transform: scale(0.98);
+        }
+
+        .primary-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Attendance Heading */
+
+        .attendance-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .attendance-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            color: #312e81;
+        }
+
+        .attendance-heading p {
+            color: #777;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .attendance-tag {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* Search */
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 14px 18px 14px 45px;
+            border: 1px solid #e0e7ff;
+            background: white;
+            border-radius: 12px;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 12px;
+            font-size: 18px;
+        }
+
+        /* Attendance Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid #e5e7eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(120deg, #312e81, #5b21b6);
+            color: white;
+        }
+
+        th {
+            padding: 17px 18px;
+            text-align: left;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+        }
+
+        td {
+            padding: 15px 18px;
+            font-size: 13px;
+            color: #4b5563;
+            border-bottom: 1px solid #f0f0f7;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+            animation: rowEnter 0.5s ease both;
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.05s; }
+        tbody tr:nth-child(2) { animation-delay: 0.1s; }
+        tbody tr:nth-child(3) { animation-delay: 0.15s; }
+        tbody tr:nth-child(4) { animation-delay: 0.2s; }
+        tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes rowEnter {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        tbody tr:hover {
+            background: #f5f3ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Roll Number */
+
+        .roll-number {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 7px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Student Name */
+
+        .student-name {
+            color: #312e81;
+            font-weight: 700;
+        }
+
+        /* Attendance Dropdown */
+
+        .attendance-select {
+            width: 100%;
+            min-width: 160px;
+            padding: 11px 13px;
+            border: 1px solid #e0e7ff;
+            border-radius: 9px;
+            background: #f9faff;
+            color: #374151;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .attendance-select:focus {
+            border-color: #818cf8;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+        }
+
+        .attendance-select:hover {
+            border-color: #a5b4fc;
+        }
+
+        /* No Students */
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .empty-icon {
+            font-size: 52px;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: iconBounce 3s infinite;
+        }
+
+        .empty-state h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            color: #312e81;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        #noStudentsFound {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #8b5cf6;
+            font-size: 13px;
+        }
+
+        /* Save Section */
+
+        .save-section {
+            margin-top: 23px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .save-btn {
+            min-width: 230px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 800px) {
+
+            .filter-form {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .filter-form .primary-btn {
+                grid-column: span 2;
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 18px 12px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .main-card {
+                padding: 21px 16px;
+            }
+
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-form .primary-btn {
+                grid-column: auto;
+                width: 100%;
+            }
+
+            .save-section {
+                justify-content: stretch;
+            }
+
+            .save-btn {
+                width: 100%;
+                min-width: auto;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+
+    <!-- Floating School Icons -->
+
+    <div class="floating-icon icon1">📚</div>
+    <div class="floating-icon icon2">✏️</div>
+    <div class="floating-icon icon3">🎓</div>
+    <div class="floating-icon icon4">📐</div>
+
+
+    <div class="container">
+
+        <!-- Hero Section -->
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-icon">📋</div>
+
+                <h1>School Management System</h1>
+
+                <p>
+                    Track daily student attendance, manage class records
+                    and maintain accurate academic attendance data.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Django Messages -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- STEP 1: Select Class and Date -->
+
+        <div class="main-card">
+
+            <div class="step-label">
+                STEP 01 · SELECT CLASS
+            </div>
+
+            <div class="section-heading">
+
+                <h2>📅 Select Class and Date</h2>
+
+                <p>
+                    Choose a section and attendance date
+                    to load the enrolled students.
+                </p>
+
+            </div>
+
+
+            <form method="GET" class="filter-form">
+
+                <div class="form-group">
+
+                    {{ form.section.label_tag }}
+
+                    {{ form.section }}
+
+                </div>
+
+
+                <div class="form-group">
+
+                    {{ form.date.label_tag }}
+
+                    {{ form.date }}
+
+                </div>
+
+
+                <button type="submit" class="primary-btn">
+                    🔍 Load Students
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- STEP 2: Mark Attendance -->
+
+        {% if form.is_bound and form.is_valid %}
+
+            <div class="main-card">
+
+                <div class="step-label">
+                    STEP 02 · MARK ATTENDANCE
+                </div>
+
+
+                <div class="attendance-heading">
+
+                    <div>
+
+                        <h2>🎓 Mark Student Attendance</h2>
+
+                        <p>
+                            Select an attendance status for each student.
+                        </p>
+
+                    </div>
+
+                    <span class="attendance-tag">
+                        ● Attendance Session Loaded
+                    </span>
+
+                </div>
+
+
+                {% if form.non_field_errors %}
+
+                    <div class="non-field-errors">
+
+                        {{ form.non_field_errors }}
+
+                    </div>
+
+                {% endif %}
+
+
+                {% if enrollments %}
+
+
+                    <!-- Student Search -->
+
+                    <div class="search-wrapper">
+
+                        <span class="search-icon">🔍</span>
+
+                        <input
+                            type="text"
+                            id="studentSearch"
+                            placeholder="Search student name or roll number..."
+                        >
+
+                    </div>
+
+
+                    <!-- Attendance Form -->
+
+                    <form method="POST" id="attendanceForm">
+
+                        {% csrf_token %}
+
+
+                        <!-- Preserve Selected Section -->
+
+                        <input
+                            type="hidden"
+                            name="section"
+                            value="{{ form.cleaned_data.section.pk }}"
+                        >
+
+
+                        <!-- Preserve Selected Date -->
+
+                        <input
+                            type="hidden"
+                            name="date"
+                            value="{{ form.cleaned_data.date|date:'Y-m-d' }}"
+                        >
+
+
+                        <!-- Attendance Table -->
+
+                        <div class="table-wrapper">
+
+                            <table>
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Roll Number</th>
+
+                                        <th>Student Name</th>
+
+                                        <th>Attendance Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody id="attendanceTable">
+
+                                    {% for enrollment in enrollments %}
+
+                                        <tr class="student-row">
+
+                                            <td>
+
+                                                <span class="roll-number">
+
+                                                    {{ enrollment.roll_number }}
+
+                                                </span>
+
+                                            </td>
+
+
+                                            <td class="student-name">
+
+                                                👤
+                                                {{ enrollment.student.first_name }}
+                                                {{ enrollment.student.last_name }}
+
+                                            </td>
+
+
+                                            <td>
+
+                                                <select
+                                                    name="attendance_{{ enrollment.pk }}"
+                                                    class="attendance-select"
+                                                    required
+                                                >
+
+                                                    <option value="">
+                                                        Select Status
+                                                    </option>
+
+
+                                                   {% for value, label in attendance_choices %}
+
+    <option
+        value="{{ value }}"
+        {% if enrollment.current_attendance == value %}
+            selected
+        {% endif %}
+    >
+        {{ label }}
+    </option>
+
+{% endfor %}
+
+                                                </select>
+
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- No Search Results -->
+
+                        <div id="noStudentsFound">
+
+                            🔍 No matching students found.
+
+                        </div>
+
+
+                        <!-- Save Button -->
+
+                        <div class="save-section">
+
+                            <button
+                                type="submit"
+                                class="primary-btn save-btn"
+                                id="saveAttendanceBtn"
+                            >
+
+                                ✓ Save Class Attendance
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                {% else %}
+
+
+                    <!-- No Enrollments Found -->
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">🎓</div>
+
+                        <h3>No Active Students Found</h3>
+
+                        <p>
+                            No active students are available
+                            in this selected section.
+                        </p>
+
+                    </div>
+
+
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <script>
+
+        // ----------------------------------
+        // 1. Student Live Search
+        // ----------------------------------
+
+        const studentSearch = document.getElementById("studentSearch");
+
+        const studentRows = document.querySelectorAll(".student-row");
+
+        const noStudentsFound = document.getElementById("noStudentsFound");
+
+
+        if (studentSearch) {
+
+            studentSearch.addEventListener("input", function() {
+
+                const searchValue = this.value.toLowerCase().trim();
+
+                let visibleCount = 0;
+
+
+                studentRows.forEach(function(row) {
+
+                    const rowText = row.innerText.toLowerCase();
+
+                    if (rowText.includes(searchValue)) {
+
+                        row.style.display = "";
+
+                        visibleCount++;
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+
+                // Show message if no student matches
+
+                noStudentsFound.style.display =
+                    visibleCount === 0 ? "block" : "none";
+
+            });
+
+        }
+
+
+        // ----------------------------------
+        // 2. Attendance Form Submission
+        // ----------------------------------
+
+        const attendanceForm = document.getElementById("attendanceForm");
+
+        const saveButton = document.getElementById("saveAttendanceBtn");
+
+
+        if (attendanceForm) {
+
+            attendanceForm.addEventListener("submit", function(event) {
+
+                // Check that all required attendance fields are filled.
+                // Browser will automatically show the missing field.
+
+                if (!attendanceForm.checkValidity()) {
+
+                    return;
+
+                }
+
+
+                // Prevent accidental double submission
+
+                saveButton.disabled = true;
+
+                saveButton.innerText = "Saving Attendance...";
+
+            });
+
+        }
+
+
+        // ----------------------------------
+        // 3. Auto Hide Django Messages
+        // ----------------------------------
+
+        setTimeout(function() {
+
+            const messages = document.querySelectorAll(".message");
+
+            messages.forEach(function(message) {
+
+                message.classList.add("hide");
+
+                setTimeout(function() {
+
+                    message.style.display = "none";
+
+                }, 400);
+
+            });
+
+        }, 5000);
+
+
+        // ----------------------------------
+        // 4. Attendance Dropdown Focus Effect
+        // ----------------------------------
+
+        const attendanceSelects = document.querySelectorAll(
+            ".attendance-select"
+        );
+
+        attendanceSelects.forEach(function(select) {
+
+            select.addEventListener("change", function() {
+
+                this.style.backgroundColor =
+                    this.value ? "#eef2ff" : "#f9faff";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

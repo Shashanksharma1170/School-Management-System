@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Fee Records | BPS School</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #070b18;
+            color: #f8fafc;
+            padding: 35px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.18;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #4f46e5;
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #0891b2;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(70px, 50px); }
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .brand-logo {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #4f46e5, #0891b2);
+            font-size: 23px;
+            font-weight: 800;
+            box-shadow: 0 5px 25px rgba(79, 70, 229, 0.4);
+        }
+
+        .brand-name {
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            color: #818cf8;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            animation: fadeUp 0.8s ease both;
+        }
+
+        h1 {
+            font-size: clamp(25px, 4vw, 34px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #fff, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            padding: 13px 21px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(110deg, #4f46e5, #6366f1, #0891b2);
+            background-size: 200% 200%;
+            box-shadow: 0 5px 22px rgba(79, 70, 229, 0.3);
+            transition: 0.35s ease;
+            animation: gradientMove 5s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45);
+        }
+
+        .card {
+            background: rgba(20, 29, 54, 0.76);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 25px;
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 20px;
+            overflow-x: auto;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+            animation: fadeUp 1s ease both;
+            transition: border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+            box-shadow: 0 18px 55px rgba(79, 70, 229, 0.1);
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th, td {
+            padding: 17px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            white-space: nowrap;
+        }
+
+        th {
+            color: #a5b4fc;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            background: rgba(99, 102, 241, 0.07);
+        }
+
+        th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        td {
+            color: #e2e8f0;
+            font-size: 13px;
+            transition: background 0.25s ease;
+        }
+
+        tbody tr {
+            transition: transform 0.25s ease;
+        }
+
+        tbody tr:hover td {
+            background: rgba(99, 102, 241, 0.09);
+        }
+
+        tbody tr:hover {
+            transform: scale(1.002);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .amount {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .pending {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .paid {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .partial {
+            color: #60a5fa;
+            font-weight: 700;
+        }
+
+        .paid, .partial, .pending {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .paid {
+            background: rgba(34, 197, 94, 0.1);
+        }
+
+        .partial {
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .pending {
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 45px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 28px;
+            color: #a5b4fc;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .back:hover {
+            color: #22d3ee;
+            transform: translateX(-5px);
+        }
+
+        @media(max-width: 700px) {
+            body {
+                padding: 18px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .card {
+                padding: 15px;
+                border-radius: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+.btn {
+    display: inline-block;
+    padding: 11px 18px;
+    background: #0ea5e9;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.btn:hover {
+    background: #0284c7;
+}
+
+
+/* Search and Filter Section */
+.filter-box {
+    background: rgba(20, 29, 54, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 22px;
+    display: flex;
+    gap: 15px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-group label {
+    display: block;
+    color: #a5b4fc;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.filter-group input,
+.filter-group select {
+    width: 100%;
+    padding: 13px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    font-family: inherit;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #6366f1;
+}
+
+.filter-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(110deg, #4f46e5, #0891b2);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-btn {
+    padding: 13px 20px;
+    border-radius: 9px;
+    background: #334155;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+@media(max-width: 700px) {
+    .filter-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        <div class="brand-logo">B</div>
+        <div>
+            <div class="brand-name">BPS SCHOOL</div>
+            <div class="brand-subtitle">SMART SCHOOL MANAGEMENT</div>
+        </div>
+    </div>
+
+    <div class="header">
+        <div>
+            <h1>Student Fee Records</h1>
+            <p class="subtitle">View assigned fees and payment status.</p>
+        </div>
+
+
+          <a href="{% url 'record_fee_payment' %}" class="btn">
+    + Record Payment
+</a>
+
+<a href="{% url 'payment_history' %}" class="btn">
+    Payment History
+</a>
+
+        <a href="{% url 'assign_student_fee' %}" class="btn">
+            + Assign New Fee
+        </a>
+    </div>
+
+
+  
+<form method="GET" class="filter-box">
+
+    <div class="filter-group">
+        <label>SEARCH STUDENT</label>
+        <input
+            type="text"
+            name="search"
+            placeholder="Name or Admission Number"
+            value="{{ search_query }}"
+        >
+    </div>
+
+    <div class="filter-group">
+        <label>SELECT CLASS</label>
+        <select name="class">
+            <option value="">All Classes</option>
+
+            {% for school_class in classes %}
+                <option
+                    value="{{ school_class.id }}"
+                    {% if selected_class == school_class.id|stringformat:"s" %}selected{% endif %}
+                >
+                    {{ school_class.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label>PAYMENT STATUS</label>
+        <select name="status">
+            <option value="">All Status</option>
+
+            <option value="PAID" {% if selected_status == 'PAID' %}selected{% endif %}>
+                Paid
+            </option>
+
+            <option value="PARTIAL" {% if selected_status == 'PARTIAL' %}selected{% endif %}>
+                Partial
+            </option>
+
+            <option value="PENDING" {% if selected_status == 'PENDING' %}selected{% endif %}>
+                Pending
+            </option>
+        </select>
+    </div>
+
+    <div class="filter-actions">
+        <button type="submit" class="filter-btn">
+            Apply Filters
+        </button>
+
+        <a href="{% url 'student_fee_list' %}" class="reset-btn">
+            Reset
+        </a>
+    </div>
+
+</form>
+
+
+
+    <div class="card">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Admission No.</th>
+                    <th>Fee Name</th>
+                    <th>Total Amount</th>
+                    <th>Discount</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for fee in student_fees %}
+                <tr>
+                    <td>
+                        {{ fee.enrollment.student.first_name }}
+                        {{ fee.enrollment.student.last_name }}
+                    </td>
+
+                    <td>{{ fee.enrollment.student.admission_number }}</td>
+
+                    <td>{{ fee.fee_structure.name }}</td>
+
+                    <td class="amount">₹{{ fee.total_amount }}</td>
+
+                    <td>₹{{ fee.discount_amount }}</td>
+
+                    <td>₹{{ fee.paid_amount }}</td>
+
+                    <td class="pending">₹{{ fee.balance_amount }}</td>
+
+                    <td>
+                        {% if fee.payment_status == 'PAID' %}
+                            <span class="paid">Paid</span>
+                        {% elif fee.payment_status == 'PARTIAL' %}
+                            <span class="partial">Partial</span>
+                        {% else %}
+                            <span class="pending">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td>{{ fee.due_date|date:"d M Y" }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="empty">
+                        No student fees assigned yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+    <a href="{% url 'dashboard' %}" class="back">
+        ← Back to Dashboard
+    </a>
+
+    <div style="text-align:center; margin-top:40px; color:#64748b; font-size:11px;">
+        © 2026 BPS School ERP. All Rights Reserved.
+    </div>
+
+</div>
+
+</body>
+</html>

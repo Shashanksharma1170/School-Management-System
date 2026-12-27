@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Section Form | School ERP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #f4f7ff;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 10% 10%, #dbeafe, transparent 35%),
+                radial-gradient(circle at 90% 85%, #ede9fe, transparent 35%),
+                #f8faff;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: .6;
+            animation: float 9s ease-in-out infinite;
+        }
+
+        .orb-one {
+            width: 300px;
+            height: 300px;
+            background: #c7d2fe;
+            top: -120px;
+            right: 5%;
+        }
+
+        .orb-two {
+            width: 230px;
+            height: 230px;
+            background: #ddd6fe;
+            bottom: -70px;
+            left: -70px;
+            animation-delay: 2s;
+        }
+
+        .orb-three {
+            width: 150px;
+            height: 150px;
+            background: #bfdbfe;
+            top: 45%;
+            right: 8%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(25px, -30px);
+            }
+        }
+
+        /* Floating Academic Icons */
+
+        .floating-icon {
+            position: fixed;
+            font-size: 38px;
+            opacity: .14;
+            z-index: -1;
+            pointer-events: none;
+            animation: iconFloat 6s ease-in-out infinite;
+        }
+
+        .icon-one {
+            top: 15%;
+            left: 8%;
+        }
+
+        .icon-two {
+            top: 70%;
+            right: 8%;
+            animation-delay: 2s;
+        }
+
+        .icon-three {
+            bottom: 10%;
+            left: 18%;
+            animation-delay: 3s;
+        }
+
+        .icon-four {
+            top: 25%;
+            right: 17%;
+            animation-delay: 1s;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-8deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(8deg);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            width: min(1050px, 92%);
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+            animation: slideDown .8s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 16px;
+            font-size: 27px;
+            box-shadow: 0 10px 25px #6366f14d;
+        }
+
+        .brand h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .brand p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 16px;
+            background: white;
+            border-radius: 30px;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px #22c55e20;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 0 0 9px transparent;
+            }
+        }
+
+        /* Hero Section */
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 35px 40px;
+            border-radius: 25px;
+            background: linear-gradient(120deg, #1e1b4b, #3730a3, #6d28d9);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 45px #3730a333;
+            animation: slideUp .8s ease;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid #ffffff30;
+            border-radius: 50%;
+            right: 12%;
+            top: -170px;
+            box-shadow:
+                0 0 0 35px #ffffff08,
+                0 0 0 70px #ffffff06;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: #ffffff20;
+            border: 1px solid #ffffff30;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(25px, 4vw, 36px);
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #ddd6fe;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 520px;
+        }
+
+        .hero-illustration {
+            font-size: 90px;
+            position: relative;
+            z-index: 2;
+            margin-right: 30px;
+            filter: drop-shadow(0 15px 15px #00000035);
+            animation: schoolFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes schoolFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        /* Form Card */
+
+        .form-card {
+            max-width: 750px;
+            margin: auto;
+            padding: 38px;
+            background: #ffffffdc;
+            backdrop-filter: blur(20px);
+            border: 1px solid #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 55px #64748b15;
+            animation: slideUp 1s ease;
+        }
+
+        .form-heading {
+            margin-bottom: 30px;
+        }
+
+        .form-heading h3 {
+            font-family: 'Outfit', sans-serif;
+            color: #172554;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .heading-line {
+            height: 4px;
+            width: 55px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #6366f1, #a78bfa);
+            margin-top: 17px;
+        }
+
+        /* Django Messages */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 14px 17px;
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            animation: slideUp .5s ease;
+        }
+
+        /* Django Form Styling */
+
+        .django-form p {
+            margin-bottom: 23px;
+            animation: fieldAppear .6s ease both;
+        }
+
+        .django-form label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .django-form input,
+        .django-form select,
+        .django-form textarea {
+            width: 100%;
+            padding: 15px 17px;
+            border: 1px solid #e2e8f0;
+            outline: none;
+            background: #f8faff;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #334155;
+            transition: .3s ease;
+        }
+
+        .django-form input:focus,
+        .django-form select:focus,
+        .django-form textarea:focus {
+            border-color: #818cf8;
+            background: white;
+            box-shadow: 0 0 0 4px #6366f11a;
+            transform: translateY(-2px);
+        }
+
+        .django-form input:hover,
+        .django-form select:hover,
+        .django-form textarea:hover {
+            border-color: #a5b4fc;
+        }
+
+        .django-form .helptext {
+            display: block;
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .django-form .errorlist {
+            list-style: none;
+            margin-bottom: 9px;
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .django-form .errorlist li {
+            margin-top: 5px;
+        }
+
+        .form-errors {
+            padding: 13px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        /* Form Buttons */
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .save-btn {
+            flex: 1;
+            min-width: 160px;
+            border: none;
+            cursor: pointer;
+            padding: 16px 22px;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 9px 22px #6366f14d;
+            transition: .3s ease;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px #6366f166;
+        }
+
+        .save-btn:active {
+            transform: scale(.97);
+        }
+
+        .back-btn {
+            flex: 1;
+            min-width: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 16px 22px;
+            color: #475569;
+            background: #f1f5f9;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .back-btn:hover {
+            background: #e0e7ff;
+            color: #4338ca;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            padding: 28px 10px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        /* Animations */
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fieldAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+
+            .container {
+                padding: 25px 0;
+            }
+
+            .status {
+                display: none;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero-illustration {
+                font-size: 60px;
+                margin-right: 0;
+            }
+
+            .form-card {
+                padding: 25px 19px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .save-btn,
+            .back-btn {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 420px) {
+
+            .hero-illustration {
+                display: none;
+            }
+
+            .brand h1 {
+                font-size: 17px;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="background">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+
+    </div>
+
+
+    <!-- Floating Academic Icons -->
+
+    <div class="floating-icon icon-one">📚</div>
+    <div class="floating-icon icon-two">🎓</div>
+    <div class="floating-icon icon-three">✏️</div>
+    <div class="floating-icon icon-four">📐</div>
+
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    🏫
+                </div>
+
+                <div>
+
+                    <h1>School Management System</h1>
+
+                    <p>Smart Education • Smart Administration</p>
+
+                </div>
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                System Operational
+
+            </div>
+
+        </header>
+
+
+        <!-- Hero Section -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    ACADEMIC MANAGEMENT
+                </span>
+
+                {% if section %}
+
+                    <h2>Update School Section</h2>
+
+                    <p>
+                        Modify your existing classroom section details
+                        and maintain an organized academic structure.
+                    </p>
+
+                {% else %}
+
+                    <h2>Create New Section</h2>
+
+                    <p>
+                        Add a new section to your school by selecting
+                        its academic year and class, and assigning
+                        the appropriate section name.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="hero-illustration">
+                🏫
+            </div>
+
+        </section>
+
+
+        <!-- Form Card -->
+
+        <section class="form-card">
+
+            <div class="form-heading">
+
+                {% if section %}
+
+                    <h3>✏️ Edit Section</h3>
+
+                    <p>
+                        Update the required section information below.
+                    </p>
+
+                {% else %}
+
+                    <h3>📚 Section Registration</h3>
+
+                    <p>
+                        Complete the details to register a new
+                        academic section.
+                    </p>
+
+                {% endif %}
+
+                <div class="heading-line"></div>
+
+            </div>
+
+
+            <!-- Django Messages -->
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            ✓ {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Django Form -->
+
+            <form method="POST" class="django-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+
+                {% endif %}
+
+                {{ form.as_p }}
+
+
+                <!-- Form Buttons -->
+
+                <div class="button-group">
+
+                    <button type="submit" class="save-btn">
+
+                        {% if section %}
+                            ✓ Update Section
+                        {% else %}
+                            + Save Section
+                        {% endif %}
+
+                    </button>
+
+                    <a href="{% url 'section_list' %}"
+                       class="back-btn">
+
+                        ← Back to Section List
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer class="footer">
+
+            School ERP Dashboard • Section Management
+
+            <p style="margin-top: 7px;">
+                Building Better Education Through Technology.
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Automatically hide Django messages after 5 seconds
+
+        const messages = document.querySelectorAll(".message");
+
+        messages.forEach(function(message) {
+
+            setTimeout(function() {
+
+                message.style.transition = "opacity 0.5s ease";
+
+                message.style.opacity = "0";
+
+                setTimeout(function() {
+
+                    message.remove();
+
+                }, 500);
+
+            }, 5000);
+
+        });
+
+
+        // Prevent accidental multiple form submissions
+
+        const form = document.querySelector(".django-form");
+
+        const saveButton = document.querySelector(".save-btn");
+
+        form.addEventListener("submit", function() {
+
+            if (form.checkValidity()) {
+
+                saveButton.textContent = "Saving Section...";
+
+                saveButton.style.opacity = "0.8";
+
+                saveButton.style.pointerEvents = "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

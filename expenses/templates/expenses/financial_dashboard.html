@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Dashboard | School ERP</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #080d1b;
+            color: #f8fafc;
+            padding: 35px;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: 0.16;
+            z-index: -1;
+            animation: floatingGlow 10s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #2563eb;
+            top: -160px;
+            left: -120px;
+        }
+
+        body::after {
+            background: #9333ea;
+            bottom: -180px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes floatingGlow {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(80px, 70px) scale(1.3);
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .header {
+            margin-bottom: 38px;
+            animation: slideDown 0.8s ease both;
+        }
+
+        .header-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #60a5fa;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 13px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #22c55e;
+            animation: pulse 1.5s infinite;
+        }
+
+        .header h1 {
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ffffff, #60a5fa, #c084fc);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientText 4s linear infinite;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @keyframes gradientText {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        @keyframes pulse {
+            50% {
+                opacity: 0.3;
+                transform: scale(0.7);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Summary Cards */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 23px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                rgba(30, 41, 59, 0.95),
+                rgba(15, 23, 42, 0.95)
+            );
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            padding: 27px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            animation: cardReveal 0.8s ease forwards;
+            transition: 0.4s ease;
+        }
+
+        .summary-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .summary-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .summary-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .summary-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #60a5fa,
+                #c084fc,
+                transparent
+            );
+            transition: left 0.7s ease;
+        }
+
+        .summary-card:hover::before {
+            left: 100%;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-9px);
+            border-color: rgba(96, 165, 250, 0.5);
+            box-shadow: 0 20px 45px rgba(37, 99, 235, 0.15);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            transition: 0.4s ease;
+        }
+
+        .summary-card:hover .card-icon {
+            transform: rotate(10deg) scale(1.12);
+        }
+
+        .collection-icon {
+            background: rgba(52, 211, 153, 0.13);
+        }
+
+        .expense-icon {
+            background: rgba(251, 113, 133, 0.13);
+        }
+
+        .surplus-icon {
+            background: rgba(96, 165, 250, 0.13);
+        }
+
+        .card-number {
+            font-size: 11px;
+            color: #64748b;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .summary-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .summary-card h2 {
+            font-size: clamp(22px, 2.2vw, 29px);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+        }
+
+        .collection {
+            color: #34d399;
+            text-shadow: 0 0 20px rgba(52, 211, 153, 0.18);
+        }
+
+        .expenses {
+            color: #fb7185;
+            text-shadow: 0 0 20px rgba(251, 113, 133, 0.18);
+        }
+
+        .surplus {
+            color: #60a5fa;
+            text-shadow: 0 0 20px rgba(96, 165, 250, 0.18);
+        }
+
+        /* Chart Card */
+
+        .chart-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                145deg,
+                rgba(30, 41, 59, 0.9),
+                rgba(15, 23, 42, 0.96)
+            );
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 22px;
+            padding: 28px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            animation: cardReveal 0.9s ease 0.8s forwards;
+            transition: 0.4s ease;
+        }
+
+        .chart-card:hover {
+            border-color: rgba(96, 165, 250, 0.4);
+            box-shadow: 0 20px 50px rgba(37, 99, 235, 0.12);
+        }
+
+        .chart-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 10px;
+        }
+
+        .chart-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(96, 165, 250, 0.14);
+            border: 1px solid rgba(96, 165, 250, 0.2);
+            border-radius: 12px;
+            font-size: 21px;
+        }
+
+        .chart-card h2 {
+            font-size: 20px;
+        }
+
+        .chart-card p {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 27px;
+            line-height: 1.6;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 380px;
+        }
+
+        /* Back Link */
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 28px;
+            color: #60a5fa;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+            animation: slideDown 1s ease both;
+        }
+
+        .back-link:hover {
+            color: #c084fc;
+            transform: translateX(-6px);
+        }
+
+        /* Responsive */
+
+        @media(max-width: 950px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .summary-card:last-child {
+                grid-column: span 2;
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 17px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .summary-card:last-child {
+                grid-column: auto;
+            }
+
+            .summary-card {
+                padding: 22px;
+            }
+
+            .chart-card {
+                padding: 18px;
+            }
+
+            .chart-card h2 {
+                font-size: 17px;
+            }
+
+            .chart-wrapper {
+                height: 290px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="header-label">
+            <span class="live-dot"></span>
+            SCHOOL ERP / FINANCIAL OVERVIEW
+        </div>
+
+        <h1>School Financial Dashboard</h1>
+
+        <p>
+            Overview of fee collections, expenses and cash surplus.
+        </p>
+
+    </div>
+
+
+    <!-- Summary Cards -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-icon collection-icon">💰</div>
+
+                <span class="card-number">01 / INCOME</span>
+
+            </div>
+
+            <p>Total Fee Collection</p>
+
+            <h2 class="collection counter"
+                data-value="{{ total_collection }}">
+                ₹{{ total_collection|floatformat:2 }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-icon expense-icon">💸</div>
+
+                <span class="card-number">02 / EXPENSE</span>
+
+            </div>
+
+            <p>Total Paid Expenses</p>
+
+            <h2 class="expenses counter"
+                data-value="{{ total_expenses }}">
+                ₹{{ total_expenses|floatformat:2 }}
+            </h2>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="card-top">
+
+                <div class="card-icon surplus-icon">📊</div>
+
+                <span class="card-number">03 / BALANCE</span>
+
+            </div>
+
+            <p>Net Cash Surplus</p>
+
+            <h2 class="surplus counter"
+                data-value="{{ net_surplus }}">
+                ₹{{ net_surplus|floatformat:2 }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- Financial Chart -->
+
+    <div class="chart-card">
+
+        <div class="chart-heading">
+
+            <div class="chart-icon">📈</div>
+
+            <h2>Monthly Collection vs Expenses</h2>
+
+        </div>
+
+        <p>
+            Compare monthly fee collections with paid expenses.
+        </p>
+
+        <div class="chart-wrapper">
+
+            <canvas id="financialChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <!-- Back Link -->
+
+    <a href="{% url 'expense_list' %}" class="back-link">
+        ← Back to Expense Management
+    </a>
+
+</div>
+
+
+<script>
+
+    // Django Data
+
+    const monthlyLabels = {{ monthly_labels|safe }};
+    const monthlyCollections = {{ monthly_collections|safe }};
+    const monthlyExpenses = {{ monthly_expenses|safe }};
+
+
+    // Chart Defaults
+
+    Chart.defaults.color = '#cbd5e1';
+    Chart.defaults.font.family = 'Segoe UI';
+
+
+    // Financial Chart
+
+    const ctx = document.getElementById('financialChart').getContext('2d');
+
+    const collectionGradient = ctx.createLinearGradient(0, 0, 0, 380);
+
+    collectionGradient.addColorStop(0, 'rgba(52, 211, 153, 0.9)');
+    collectionGradient.addColorStop(1, 'rgba(52, 211, 153, 0.2)');
+
+
+    const expenseGradient = ctx.createLinearGradient(0, 0, 0, 380);
+
+    expenseGradient.addColorStop(0, 'rgba(251, 113, 133, 0.9)');
+    expenseGradient.addColorStop(1, 'rgba(251, 113, 133, 0.2)');
+
+
+    new Chart(ctx, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: monthlyLabels,
+
+            datasets: [
+
+                {
+                    label: 'Fee Collection (₹)',
+
+                    data: monthlyCollections,
+
+                    backgroundColor: collectionGradient,
+
+                    borderColor: '#34d399',
+
+                    borderWidth: 1,
+
+                    borderRadius: 8,
+
+                    borderSkipped: false,
+
+                    hoverBackgroundColor: '#34d399',
+
+                    maxBarThickness: 45
+                },
+
+                {
+                    label: 'Paid Expenses (₹)',
+
+                    data: monthlyExpenses,
+
+                    backgroundColor: expenseGradient,
+
+                    borderColor: '#fb7185',
+
+                    borderWidth: 1,
+
+                    borderRadius: 8,
+
+                    borderSkipped: false,
+
+                    hoverBackgroundColor: '#fb7185',
+
+                    maxBarThickness: 45
+                }
+
+            ]
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            animation: {
+                duration: 1800,
+                easing: 'easeOutQuart',
+                delay: function(context) {
+                    return context.dataIndex * 100;
+                }
+            },
+
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            },
+
+            plugins: {
+
+                legend: {
+
+                    position: 'top',
+
+                    labels: {
+                        usePointStyle: true,
+                        pointStyle: 'circle',
+                        padding: 22
+                    }
+                },
+
+                tooltip: {
+
+                    backgroundColor: '#0f172a',
+
+                    titleColor: '#ffffff',
+
+                    bodyColor: '#cbd5e1',
+
+                    padding: 14,
+
+                    cornerRadius: 10,
+
+                    callbacks: {
+
+                        label: function(context) {
+
+                            return context.dataset.label + ': ₹' +
+                                Number(context.raw).toLocaleString('en-IN');
+
+                        }
+
+                    }
+                }
+
+            },
+
+            scales: {
+
+                x: {
+
+                    grid: {
+                        display: false
+                    },
+
+                    ticks: {
+                        color: '#94a3b8'
+                    }
+
+                },
+
+                y: {
+
+                    beginAtZero: true,
+
+                    grid: {
+                        color: 'rgba(148, 163, 184, 0.10)'
+                    },
+
+                    ticks: {
+
+                        color: '#94a3b8',
+
+                        callback: function(value) {
+
+                            return '₹' +
+                                Number(value).toLocaleString('en-IN');
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+
+    // Animated Financial Counters
+
+    document.querySelectorAll('.counter').forEach(counter => {
+
+        const target = parseFloat(counter.dataset.value) || 0;
+
+        const duration = 1800;
+
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+
+            const progress = Math.min(
+                (currentTime - startTime) / duration,
+                1
+            );
+
+            const eased = 1 - Math.pow(1 - progress, 4);
+
+            const currentValue = target * eased;
+
+            counter.textContent = '₹' +
+                currentValue.toLocaleString('en-IN', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCounter);
+            }
+
+        }
+
+        requestAnimationFrame(updateCounter);
+
+    });
+
+</script>
+
+</body>
+</html>

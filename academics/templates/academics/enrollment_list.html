@@ -1,0 +1,881 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Enrollments | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0f2fe);
+            padding: 35px 20px;
+            overflow-x: hidden;
+            color: #1e1b4b;
+        }
+
+        /* Animated Background */
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: floatOrb 9s ease-in-out infinite alternate;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: #a78bfa;
+            top: -100px;
+            left: -80px;
+        }
+
+        .orb2 {
+            width: 350px;
+            height: 350px;
+            background: #60a5fa;
+            bottom: -120px;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        .orb3 {
+            width: 200px;
+            height: 200px;
+            background: #c084fc;
+            top: 45%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatOrb {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(35px, -30px) scale(1.15);
+            }
+        }
+
+        /* Floating Icons */
+
+        .floating-icon {
+            position: fixed;
+            font-size: 35px;
+            opacity: 0.16;
+            pointer-events: none;
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .icon1 {
+            top: 15%;
+            left: 5%;
+        }
+
+        .icon2 {
+            top: 70%;
+            left: 8%;
+            animation-delay: 2s;
+        }
+
+        .icon3 {
+            top: 20%;
+            right: 7%;
+            animation-delay: 1s;
+        }
+
+        .icon4 {
+            bottom: 10%;
+            right: 12%;
+            animation-delay: 3s;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-22px) rotate(10deg);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            animation: pageEnter 0.8s ease;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+
+        .hero {
+            background: linear-gradient(120deg, #1e1b4b, #3730a3, #6d28d9);
+            padding: 38px;
+            border-radius: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.25);
+            margin-bottom: 28px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: -60px;
+            top: -100px;
+            box-shadow:
+                0 0 0 25px rgba(255,255,255,0.04),
+                0 0 0 50px rgba(255,255,255,0.03);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-icon {
+            font-size: 55px;
+            display: inline-block;
+            margin-bottom: 12px;
+            animation: schoolBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes schoolBounce {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 34px;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: #ddd6fe;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Main Card */
+
+        .main-card {
+            background: rgba(255,255,255,0.78);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(30,27,75,0.09);
+        }
+
+        /* Heading */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+            color: #312e81;
+        }
+
+        .section-heading p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* Add Button */
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 13px 21px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 7px 18px rgba(99,102,241,0.25);
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(99,102,241,0.35);
+        }
+
+        /* Django Messages */
+
+        .messages {
+            margin-bottom: 22px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+            font-size: 14px;
+            animation: messageEnter 0.5s ease;
+            transition: 0.4s;
+        }
+
+        @keyframes messageEnter {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .message.hide {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        /* Search */
+
+        .search-wrapper {
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 15px 18px 15px 48px;
+            border: 1px solid #e0e7ff;
+            background: rgba(255,255,255,0.9);
+            border-radius: 13px;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 17px;
+            top: 14px;
+            font-size: 19px;
+        }
+
+        /* Enrollment Count */
+
+        .record-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .record-label {
+            color: #6b7280;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .record-count {
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid #e5e7eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(120deg, #312e81, #5b21b6);
+            color: white;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 15px;
+            font-size: 12px;
+            color: #4b5563;
+            border-bottom: 1px solid #f0f0f7;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+            animation: rowEnter 0.6s ease both;
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.05s; }
+        tbody tr:nth-child(2) { animation-delay: 0.1s; }
+        tbody tr:nth-child(3) { animation-delay: 0.15s; }
+        tbody tr:nth-child(4) { animation-delay: 0.2s; }
+        tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+        @keyframes rowEnter {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        tbody tr:hover {
+            background: #f5f3ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Student Name */
+
+        .student-name {
+            font-weight: 700;
+            color: #312e81;
+        }
+
+        /* Roll Number */
+
+        .roll-number {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            padding: 6px 10px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        /* Status Badge */
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: capitalize;
+        }
+
+        /* Edit Button */
+
+        .edit-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #4f46e5;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            display: inline-block;
+            margin-bottom: 15px;
+            animation: schoolBounce 3s infinite;
+        }
+
+        .empty-state h3 {
+            font-family: 'Outfit', sans-serif;
+            color: #312e81;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #9ca3af;
+            font-size: 13px;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #8b5cf6;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+
+            body {
+                padding: 18px 12px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .main-card {
+                padding: 20px 15px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .add-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <!-- Floating School Icons -->
+
+    <div class="floating-icon icon1">📚</div>
+    <div class="floating-icon icon2">✏️</div>
+    <div class="floating-icon icon3">🎓</div>
+    <div class="floating-icon icon4">📐</div>
+
+
+    <div class="container">
+
+        <!-- Hero Section -->
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-icon">🏫</div>
+
+                <h1>School Management System</h1>
+
+                <p>
+                    Manage student enrollments, academic years,
+                    classes, sections and roll numbers from one place.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Main Content -->
+
+        <div class="main-card">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <h2>🎓 Student Enrollment Management</h2>
+
+                    <p>
+                        View and manage all student academic enrollments.
+                    </p>
+
+                </div>
+
+                <a href="{% url 'enrollment_create' %}" class="add-btn">
+
+                    <span>＋</span>
+
+                    Enroll New Student
+
+                </a>
+
+            </div>
+
+
+            <!-- Django Messages -->
+
+            {% if messages %}
+
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            {% if enrollments %}
+
+                <!-- Search -->
+
+                <div class="search-wrapper">
+
+                    <span class="search-icon">🔍</span>
+
+                    <input
+                        type="text"
+                        id="enrollmentSearch"
+                        placeholder="Search student, roll number, class, section or academic year..."
+                    >
+
+                </div>
+
+
+                <!-- Enrollment Count -->
+
+                <div class="record-info">
+
+                    <span class="record-label">
+                        Student Enrollment Records
+                    </span>
+
+                    <span class="record-count" id="recordCount">
+                        {{ enrollments|length }} Enrollments
+                    </span>
+
+                </div>
+
+
+                <!-- Enrollment Table -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Student</th>
+                                <th>Academic Year</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Roll Number</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="enrollmentTable">
+
+                            {% for enrollment in enrollments %}
+
+                                <tr class="enrollment-row">
+
+                                    <td class="student-name">
+
+                                        👤
+                                        {{ enrollment.student.first_name }}
+                                        {{ enrollment.student.last_name }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        📅
+                                        {{ enrollment.academic_year.name }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ enrollment.section.school_class.name }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        {{ enrollment.section.name }}
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="roll-number">
+
+                                            {{ enrollment.roll_number }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <span class="status-badge">
+
+                                            {{ enrollment.status }}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <td>
+
+                                        <a
+                                            href="{% url 'enrollment_edit' enrollment.pk %}"
+                                            class="edit-btn"
+                                        >
+                                            ✏️ Edit
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- No Search Results -->
+
+                <div id="noResults">
+
+                    🔍 No matching enrollments found.
+                    Try another search.
+
+                </div>
+
+
+            {% else %}
+
+                <!-- Empty State -->
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">🎓</div>
+
+                    <h3>No Student Enrollments Found</h3>
+
+                    <p>
+                        Start by enrolling your first student
+                        into an academic year and class.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Live Enrollment Search
+
+        const searchInput = document.getElementById("enrollmentSearch");
+
+        const enrollmentRows = document.querySelectorAll(".enrollment-row");
+
+        const noResults = document.getElementById("noResults");
+
+        const recordCount = document.getElementById("recordCount");
+
+
+        if (searchInput) {
+
+            searchInput.addEventListener("input", function() {
+
+                const searchValue = this.value.toLowerCase().trim();
+
+                let visibleCount = 0;
+
+
+                enrollmentRows.forEach(function(row) {
+
+                    const rowText = row.innerText.toLowerCase();
+
+                    if (rowText.includes(searchValue)) {
+
+                        row.style.display = "";
+
+                        visibleCount++;
+
+                    } else {
+
+                        row.style.display = "none";
+
+                    }
+
+                });
+
+
+                // Update visible enrollment count
+
+                recordCount.innerText =
+                    visibleCount + " Enrollments";
+
+
+                // Display no results message
+
+                noResults.style.display =
+                    visibleCount === 0 ? "block" : "none";
+
+            });
+
+        }
+
+
+        // Automatically Hide Django Messages
+
+        setTimeout(function() {
+
+            const messages = document.querySelectorAll(".message");
+
+            messages.forEach(function(message) {
+
+                message.classList.add("hide");
+
+                setTimeout(function() {
+
+                    message.style.display = "none";
+
+                }, 400);
+
+            });
+
+        }, 5000);
+
+    </script>
+
+</body>
+
+</html>

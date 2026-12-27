@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parent Management | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 35px;
+            background: #080d1c;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .35;
+            z-index: -1;
+            animation: float 9s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            background: #5145ff;
+            top: -150px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #00d4ff;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(80px, 60px) scale(1.2);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        .brand h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .brand h1 span {
+            color: #929aff;
+        }
+
+        .brand p {
+            font-size: 13px;
+            color: #929bb5;
+            margin-top: 8px;
+        }
+
+        .header-badge {
+            padding: 12px 18px;
+            border-radius: 30px;
+            background: rgba(255,255,255,.07);
+            border: 1px solid rgba(255,255,255,.12);
+            color: #bfc9ff;
+            font-size: 12px;
+        }
+
+        /* Page Heading */
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #929bb5;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Messages */
+
+        .messages {
+            margin-bottom: 25px;
+        }
+
+        .message {
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            background: rgba(16,185,129,.12);
+            border: 1px solid rgba(16,185,129,.3);
+            color: #6ee7b7;
+            font-size: 13px;
+            animation: appear .5s ease;
+        }
+
+        /* Action Bar */
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .record-info {
+            color: #aab4d0;
+            font-size: 13px;
+        }
+
+        .add-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 23px;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #6558ff, #a855f7);
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(101,88,255,.35);
+            transition: .3s ease;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(101,88,255,.55);
+        }
+
+        .add-icon {
+            font-size: 19px;
+        }
+
+        /* Table Card */
+
+        .table-card {
+            background: rgba(255,255,255,.055);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 70px rgba(0,0,0,.3);
+        }
+
+        .table-top {
+            padding: 23px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .table-top h3 {
+            font-size: 17px;
+        }
+
+        .status-badge {
+            padding: 8px 14px;
+            border-radius: 20px;
+            color: #6ee7b7;
+            background: rgba(16,185,129,.12);
+            font-size: 11px;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: rgba(108,99,255,.13);
+        }
+
+        th {
+            padding: 20px;
+            text-align: left;
+            color: #a5b4fc;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 19px 20px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            color: #d8def0;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        tbody tr {
+            animation: rowAppear .6s ease both;
+        }
+
+        tbody tr:hover {
+            background: rgba(108,99,255,.13);
+        }
+
+        @keyframes rowAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .parent-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 700;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6558ff, #a855f7);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow: 0 5px 15px rgba(101,88,255,.3);
+        }
+
+        .email {
+            color: #7dd3fc;
+        }
+
+        .occupation {
+            color: #c4b5fd;
+            font-weight: 600;
+        }
+
+        .phone {
+            color: #6ee7b7;
+            font-weight: 600;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px !important;
+            color: #aab4d0;
+            font-size: 14px;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #68738f;
+            font-size: 12px;
+            margin-top: 30px;
+            padding: 15px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+
+            body {
+                padding: 18px;
+            }
+
+            .page-heading h2 {
+                font-size: 27px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+
+            .action-bar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .add-btn {
+                justify-content: center;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <h1>School<span>ERP</span></h1>
+
+            <p>Smart School Management Dashboard</p>
+
+        </div>
+
+        <div class="header-badge">
+            ✦ Academic Management System
+        </div>
+
+    </header>
+
+
+    <!-- Page Heading -->
+
+    <section class="page-heading">
+
+        <h2>Parent Management 👨‍👩‍👧</h2>
+
+        <p>
+            Manage parent information, contact details
+            and registered parent records.
+        </p>
+
+    </section>
+
+
+    <!-- Messages -->
+
+    {% if messages %}
+
+        <div class="messages">
+
+            {% for message in messages %}
+
+                <div class="message">
+                    ✓ {{ message }}
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- Action Bar -->
+
+    <div class="action-bar">
+
+        <div class="record-info">
+            📋 Registered Parent Information
+        </div>
+
+        <a href="{% url 'parent_create' %}" class="add-btn">
+
+            <span class="add-icon">＋</span>
+
+            Add New Parent
+
+        </a>
+
+    </div>
+
+
+    <!-- Parent Table -->
+
+    <div class="table-card">
+
+        <div class="table-top">
+
+            <h3>👨‍👩‍👧 Parent Records</h3>
+
+            <span class="status-badge">
+                ● Parent Directory
+            </span>
+
+        </div>
+
+
+        <div class="table-wrapper">
+
+            {% if parents %}
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Parent Name</th>
+                            <th>Email Address</th>
+                            <th>Occupation</th>
+                            <th>Alternate Phone</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for parent in parents %}
+
+                            <tr>
+
+                                <td>
+
+                                    <div class="parent-name">
+
+                                        <div class="avatar">
+                                            {{ parent.user.get_full_name|default:parent.user.username|first|upper }}
+                                        </div>
+
+                                        {{ parent.user.get_full_name|default:parent.user.username }}
+
+                                    </div>
+
+                                </td>
+
+
+                                <td class="email">
+                                    {{ parent.user.email|default:"Not provided" }}
+                                </td>
+
+
+                                <td class="occupation">
+                                    {{ parent.occupation|default:"-" }}
+                                </td>
+
+
+                                <td class="phone">
+                                    {{ parent.alternate_phone|default:"-" }}
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            {% else %}
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        📭
+                    </div>
+
+                    <h3>No Parents Registered Yet</h3>
+
+                    <p style="margin-top:12px;">
+                        Start by adding your first parent record.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        © 2026 School ERP | Intelligent Academic Management System
+
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | School ERP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: #080e20;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .35;
+    z-index: -1;
+    pointer-events: none;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+body::before {
+    background: #2563eb;
+    top: -150px;
+    left: -100px;
+}
+
+body::after {
+    background: #9333ea;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    to {
+        transform: translate(100px,80px) scale(1.2);
+    }
+}
+
+/* Navbar */
+
+.header {
+    padding: 20px 5%;
+    background: rgba(15,23,42,.75);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    animation: slideDown .7s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    font-size: 22px;
+    box-shadow: 0 5px 20px rgba(79,70,229,.4);
+}
+
+.header h2 {
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(90deg,#fff,#93c5fd);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand small {
+    display: block;
+    color: #64748b;
+    font-size: 10px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+}
+
+.logout {
+    text-decoration: none;
+    background: rgba(239,68,68,.13);
+    color: #fca5a5;
+    border: 1px solid rgba(239,68,68,.3);
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.logout:hover {
+    background: #ef4444;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(239,68,68,.25);
+}
+
+/* Main Container */
+
+.container {
+    max-width: 1200px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+/* Welcome */
+
+.welcome {
+    margin-bottom: 42px;
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    background: rgba(14,165,233,.12);
+    border: 1px solid rgba(56,189,248,.25);
+    border-radius: 30px;
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-size: clamp(28px,4vw,40px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    background: linear-gradient(90deg,#fff,#93c5fd,#c4b5fd);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Section Heading */
+
+.section-heading {
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+.section-heading span {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* Dashboard Cards */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 23px;
+}
+
+.card {
+    position: relative;
+    padding: 28px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.065);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+    transition: .4s cubic-bezier(.2,.8,.2,1);
+    animation: cardIn .7s ease both;
+}
+
+.card:nth-child(2) { animation-delay: .1s; }
+.card:nth-child(3) { animation-delay: .2s; }
+.card:nth-child(4) { animation-delay: .3s; }
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg,#38bdf8,#818cf8,#c084fc);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -80px;
+    bottom: -90px;
+    background: rgba(59,130,246,.1);
+    filter: blur(35px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(96,165,250,.55);
+    background: rgba(255,255,255,.11);
+    box-shadow: 0 22px 50px rgba(0,0,0,.3),
+                0 0 25px rgba(59,130,246,.12);
+}
+
+/* Card Icon */
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-size: 26px;
+    margin-bottom: 22px;
+    transition: .4s;
+}
+
+.card:nth-child(1) .card-icon {
+    background: rgba(59,130,246,.15);
+    border: 1px solid rgba(59,130,246,.3);
+}
+
+.card:nth-child(2) .card-icon {
+    background: rgba(168,85,247,.15);
+    border: 1px solid rgba(168,85,247,.3);
+}
+
+.card:nth-child(3) .card-icon {
+    background: rgba(34,197,94,.13);
+    border: 1px solid rgba(34,197,94,.3);
+}
+
+.card:nth-child(4) .card-icon {
+    background: rgba(245,158,11,.13);
+    border: 1px solid rgba(245,158,11,.3);
+}
+
+.card:hover .card-icon {
+    transform: rotate(-8deg) scale(1.12);
+    box-shadow: 0 0 22px rgba(96,165,250,.25);
+}
+
+.card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    min-height: 45px;
+}
+
+/* Card Buttons */
+
+.card a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 19px;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(110deg,#2563eb,#7c3aed,#2563eb);
+    background-size: 200% auto;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .35s;
+}
+
+.card a:hover {
+    background-position: right center;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(79,70,229,.4);
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 55px;
+    padding: 25px 10px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    text-align: center;
+    color: #475569;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+/* Responsive */
+
+@media(max-width:700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 30px auto;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}
+
+@media(max-width:450px) {
+    .header {
+        padding: 16px 18px;
+    }
+
+    .header h2 {
+        font-size: 15px;
+    }
+
+    .container {
+        padding: 16px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .card a {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Homework Dashboard Card */
+
+.homework-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.95),
+        rgba(15, 23, 42, 0.98)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    transition: all 0.4s ease;
+    animation: cardEntrance 0.8s ease both;
+}
+
+/* Glowing background */
+
+.homework-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    background: #0284c7;
+    filter: blur(100px);
+    opacity: 0.12;
+    top: -80px;
+    right: -60px;
+    transition: 0.5s ease;
+}
+
+.homework-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        transparent,
+        #38bdf8,
+        #818cf8,
+        transparent
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: 0.4s;
+    pointer-events: none;
+}
+
+/* Hover */
+
+.homework-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow:
+        0 20px 45px rgba(2, 132, 199, 0.2),
+        0 0 25px rgba(56, 189, 248, 0.1);
+}
+
+.homework-card:hover::before {
+    opacity: 0.35;
+    transform: scale(1.5);
+}
+
+.homework-card:hover::after {
+    opacity: 1;
+}
+
+/* Icon */
+
+.homework-card .card-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    transition: 0.4s ease;
+}
+
+.homework-card:hover .card-icon {
+    transform: rotate(-10deg) scale(1.12);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+}
+
+/* Heading */
+
+.homework-card h3 {
+    position: relative;
+    color: #f1f5f9;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.homework-card:hover h3 {
+    color: #38bdf8;
+}
+
+/* Description */
+
+.homework-card p {
+    position: relative;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 23px;
+}
+
+/* Button */
+
+.homework-card a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    box-shadow: 0 5px 15px rgba(2, 132, 199, 0.2);
+    transition: 0.3s ease;
+}
+
+.homework-card a span {
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.homework-card a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.35);
+}
+
+.homework-card a:hover span {
+    transform: translateX(5px);
+}
+
+/* Entrance animation */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .homework-card {
+        padding: 22px;
+    }
+
+    .homework-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+
+
+/* MY HOMEWORK RESULTS CARD */
+
+.results-card {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border-radius: 20px;
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.96),
+        rgba(15, 23, 42, 0.98)
+    );
+    border: 1px solid rgba(129, 140, 248, 0.2);
+    transition: all 0.4s ease;
+    animation: resultsEntrance 0.8s ease both;
+}
+
+/* Background Glow */
+
+.results-card::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    top: -80px;
+    right: -60px;
+    border-radius: 50%;
+    background: #6366f1;
+    filter: blur(90px);
+    opacity: 0.15;
+    transition: 0.5s ease;
+}
+
+.results-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(
+        135deg,
+        transparent,
+        #818cf8,
+        #38bdf8,
+        transparent
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    transition: 0.4s;
+    pointer-events: none;
+}
+
+/* Hover Animation */
+
+.results-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow:
+        0 20px 45px rgba(99, 102, 241, 0.18),
+        0 0 25px rgba(56, 189, 248, 0.12);
+}
+
+.results-card:hover::before {
+    opacity: 0.4;
+    transform: scale(1.5);
+}
+
+.results-card:hover::after {
+    opacity: 1;
+}
+
+/* Trophy Icon */
+
+.results-icon {
+    position: relative;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+
+    animation: trophyFloat 3s ease-in-out infinite;
+    transition: 0.4s;
+}
+
+.results-card:hover .results-icon {
+    transform: rotate(12deg) scale(1.15);
+    box-shadow: 0 0 25px rgba(129, 140, 248, 0.35);
+}
+
+@keyframes trophyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* Heading */
+
+.results-card h3 {
+    position: relative;
+    color: #f1f5f9;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.results-card:hover h3 {
+    color: #a5b4fc;
+}
+
+/* Description */
+
+.results-card p {
+    position: relative;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 23px;
+}
+
+/* Button */
+
+.results-card a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 17px;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border-radius: 9px;
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #0284c7
+    );
+
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+    transition: 0.3s ease;
+}
+
+.results-card a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(99, 102, 241, 0.4);
+}
+
+.results-card a span {
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.results-card a:hover span {
+    transform: translateX(6px);
+}
+
+/* Entrance */
+
+@keyframes resultsEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    .results-card {
+        padding: 22px;
+    }
+
+    .results-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .results-card,
+    .results-icon,
+    .results-card::before,
+    .results-card::after {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <div class="brand-icon">🎓</div>
+
+        <div>
+            <h2>School ERP</h2>
+            <small>TEACHER PANEL</small>
+        </div>
+
+    </div>
+
+    <a href="{% url 'logout' %}" class="logout">
+        ↪ Logout
+    </a>
+
+</header>
+
+<!-- Dashboard -->
+
+<main class="container">
+
+    <section class="welcome">
+
+        <div class="tag">TEACHER PORTAL • DASHBOARD</div>
+
+        <h1>
+            Welcome, {{ request.user.first_name|default:request.user.username }}! 👋
+        </h1>
+
+        <p>
+            Manage your academic activities, student assignments
+            and classroom responsibilities from one place.
+        </p>
+
+    </section>
+
+    <div class="section-heading">
+        <h2>Academic Management</h2>
+        <span>YOUR WORKSPACE</span>
+    </div>
+
+    <section class="cards">
+
+        <!-- Homework Management -->
+
+        <div class="card">
+
+            <div class="card-icon">📝</div>
+
+            <h3>Homework Management</h3>
+
+            <p>
+                Create homework assignments and distribute
+                academic tasks to your students.
+            </p>
+
+            <a href="{% url 'create_homework' %}">
+                Create Homework →
+            </a>
+
+        </div>
+
+        <!-- View Homework -->
+
+        <div class="card">
+
+            <div class="card-icon">📚</div>
+
+            <h3>View Homework</h3>
+
+            <p>
+                Access and manage all homework assignments
+                created by you.
+            </p>
+
+            <a href="{% url 'homework_list' %}">
+                View Homework →
+            </a>
+
+        </div>
+
+        <!-- Attendance -->
+
+        <div class="card">
+
+            <div class="card-icon">📋</div>
+
+            <h3>Attendance Management</h3>
+
+            <p>
+                Mark daily attendance and maintain
+                student attendance records.
+            </p>
+
+            {% comment %} <a href="{% url 'attendance_mark' %}">
+                Mark Attendance →
+            </a> {% endcomment %}
+
+
+            <a href="/academics/attendance/mark/">
+    Mark Attendance →
+</a>
+
+        </div>
+
+        <!-- Examination -->
+
+        <div class="card">
+
+            <div class="card-icon">🎯</div>
+
+            <h3>Examination & Results</h3>
+
+            <p>
+                Access examination reports and review
+                academic performance of students.
+            </p>
+
+            <a href="{% url 'exam_result_report' %}">
+                View Exam Results →
+            </a>
+
+        </div>
+
+
+
+
+
+<div class="dashboard-card homework-card">
+
+    <div class="card-icon">📚</div>
+
+    <h3>Homework Submissions</h3>
+
+    <p>View student submissions, check answers and give marks.</p>
+
+    <a href="{% url 'teacher_homework_submissions' %}">
+        View Submissions <span>→</span>
+    </a>
+
+</div>
+
+
+
+
+
+<div class="dashboard-card results-card">
+
+    <div class="results-icon">🏆</div>
+
+    <h3>My Homework Results</h3>
+
+    <p>
+        View your homework marks, submission status
+        and teacher feedback.
+    </p>
+
+    <a href="{% url 'student_homework_results' %}">
+        View My Results <span>→</span>
+    </a>
+
+</div>
+
+
+
+
+
+
+
+    </section>
+
+    <div class="footer">
+        POWERED BY SCHOOL ERP MANAGEMENT SYSTEM
+    </div>
+
+</main>
+
+</body>
+</html>

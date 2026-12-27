@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Report | School ERP</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #eef2ff, #f5f3ff, #e0f2fe);
+            color: #1e1b4b;
+            overflow-x: hidden;
+            padding: 35px 20px;
+        }
+
+        /* Animated Background */
+
+        .background-orb {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+            z-index: -1;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+        }
+
+        .orb-one {
+            background: #818cf8;
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb-two {
+            background: #c084fc;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        .orb-three {
+            background: #67e8f9;
+            top: 40%;
+            right: 20%;
+            width: 220px;
+            height: 220px;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatOrb {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+
+            to {
+                transform: translate(70px, -50px) scale(1.2);
+            }
+        }
+
+        /* Floating Icons */
+
+        .floating-icon {
+            position: fixed;
+            font-size: 35px;
+            opacity: 0.12;
+            pointer-events: none;
+            animation: floating 7s infinite ease-in-out;
+            z-index: -1;
+        }
+
+        .icon-one {
+            top: 15%;
+            right: 8%;
+        }
+
+        .icon-two {
+            bottom: 15%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        .icon-three {
+            top: 55%;
+            right: 4%;
+            animation-delay: 3s;
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(12deg);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            animation: pageEnter 0.9s ease;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+
+        .hero {
+            background: linear-gradient(120deg, #1e1b4b, #4338ca, #7c3aed);
+            color: white;
+            padding: 35px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 45px rgba(79, 70, 229, 0.25);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: -60px;
+            top: -120px;
+            animation: rotateCircle 15s linear infinite;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            right: 70px;
+            bottom: -120px;
+        }
+
+        @keyframes rotateCircle {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            display: inline-block;
+            margin-bottom: 12px;
+            animation: iconBounce 3s infinite ease-in-out;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero p {
+            color: #ddd6fe;
+            font-size: 14px;
+        }
+
+        /* Glass Cards */
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 35px rgba(79,70,229,0.08);
+            transition: 0.3s ease;
+            animation: cardEnter 0.8s ease both;
+        }
+
+        .glass-card:hover {
+            box-shadow: 0 18px 40px rgba(79,70,229,0.13);
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading .heading-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ede9fe;
+            border-radius: 13px;
+            font-size: 22px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            color: #312e81;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* Filter Form */
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #3730a3;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1.5px solid #ddd6fe;
+            border-radius: 12px;
+            outline: none;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
+            color: #312e81;
+            background: rgba(255,255,255,0.9);
+            transition: 0.3s ease;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+            transform: translateY(-2px);
+        }
+
+        /* Buttons */
+
+        .filter-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 23px;
+            border: none;
+            border-radius: 12px;
+            text-decoration: none;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            color: white;
+            background: linear-gradient(120deg, #4f46e5, #7c3aed);
+            box-shadow: 0 7px 18px rgba(99,102,241,0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(99,102,241,0.35);
+        }
+
+        .btn-reset {
+            color: #4338ca;
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+        }
+
+        .btn-reset:hover {
+            background: #e0e7ff;
+            transform: translateY(-3px);
+        }
+
+        /* Search Box */
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .search-box {
+            position: relative;
+            width: 280px;
+            max-width: 100%;
+        }
+
+        .search-box span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 17px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 42px;
+            border: 1.5px solid #ddd6fe;
+            background: white;
+            border-radius: 12px;
+            outline: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99,102,241,0.1);
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid #e0e7ff;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: linear-gradient(120deg, #312e81, #4f46e5);
+            color: white;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 16px 15px;
+            font-size: 12px;
+            color: #475569;
+            border-bottom: 1px solid #eef2ff;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: all 0.25s ease;
+            animation: rowEnter 0.5s ease both;
+        }
+
+        @keyframes rowEnter {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        tbody tr:hover {
+            background: #f5f3ff;
+            transform: scale(1.002);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .roll-number {
+            font-weight: 800;
+            color: #4f46e5;
+        }
+
+        .student-name {
+            font-weight: 700;
+            color: #1e1b4b;
+        }
+
+        .class-name {
+            font-weight: 600;
+            color: #4338ca;
+        }
+
+        /* Attendance Status Badges */
+
+        .status-badge {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .marked-by {
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: iconBounce 3s infinite;
+        }
+
+        .empty-state h3 {
+            font-family: 'Outfit', sans-serif;
+            color: #312e81;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .no-search-results {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: #818cf8;
+            font-size: 11px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+
+            body {
+                padding: 18px 12px;
+            }
+
+            .hero {
+                padding: 27px 22px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .glass-card {
+                padding: 20px 15px;
+            }
+
+            .section-heading h2 {
+                font-size: 19px;
+            }
+
+            .filter-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background-orb orb-one"></div>
+    <div class="background-orb orb-two"></div>
+    <div class="background-orb orb-three"></div>
+
+    <!-- Floating School Icons -->
+    <div class="floating-icon icon-one">📚</div>
+    <div class="floating-icon icon-two">🎓</div>
+    <div class="floating-icon icon-three">✏️</div>
+
+
+    <div class="container">
+
+        <!-- Hero Section -->
+        <header class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-icon">📊</div>
+
+                <h1>School Management System</h1>
+
+                <p>
+                    Attendance Report Dashboard
+                    <br>
+                    Monitor and review student attendance records.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- Filter Section -->
+        <section class="glass-card">
+
+            <div class="section-heading">
+
+                <div class="heading-icon">🔍</div>
+
+                <div>
+                    <h2>Attendance Filters</h2>
+                    <p>Choose filters to find specific attendance records.</p>
+                </div>
+
+            </div>
+
+
+            <form method="GET">
+
+                <div class="filter-grid">
+
+                    <!-- Section Filter -->
+                    <div class="form-group">
+
+                        <label for="section">🏫 Select Class / Section</label>
+
+                        <select name="section" id="section">
+
+                            <option value="">All Sections</option>
+
+                            {% for section in sections %}
+
+                                <option value="{{ section.pk }}"
+                                    {% if selected_section == section.pk|stringformat:"s" %}
+                                        selected
+                                    {% endif %}
+                                >
+
+                                    {{ section.school_class.name }} -
+                                    {{ section.name }} -
+                                    {{ section.academic_year.name }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Date Filter -->
+                    <div class="form-group">
+
+                        <label for="date">📅 Select Date</label>
+
+                        <input
+                            type="date"
+                            name="date"
+                            id="date"
+                            value="{{ selected_date|default:'' }}"
+                        >
+
+                    </div>
+
+
+                    <!-- Status Filter -->
+                    <div class="form-group">
+
+                        <label for="status">📌 Attendance Status</label>
+
+                        <select name="status" id="status">
+
+                            <option value="">All Statuses</option>
+
+                            {% for value, label in status_choices %}
+
+                                <option value="{{ value }}"
+                                    {% if selected_status == value %}
+                                        selected
+                                    {% endif %}
+                                >
+
+                                    {{ label }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Filter Buttons -->
+                <div class="filter-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        🔎 Search Attendance
+                    </button>
+
+                    <a href="{% url 'attendance_report' %}" class="btn btn-reset">
+                        ↻ Reset Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Attendance Records Section -->
+        <section class="glass-card">
+
+            <div class="section-heading">
+
+                <div class="heading-icon">📋</div>
+
+                <div>
+                    <h2>Attendance Records</h2>
+                    <p>Complete student attendance history.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Search Toolbar -->
+            <div class="table-toolbar">
+
+                <div class="search-box">
+
+                    <span>🔍</span>
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search student, roll number..."
+                    >
+
+                </div>
+
+                <div style="font-size:12px; color:#64748b;">
+                    📚 Student Attendance Details
+                </div>
+
+            </div>
+
+
+            <!-- Attendance Table -->
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Roll Number</th>
+                            <th>Student Name</th>
+                            <th>Class</th>
+                            <th>Section</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Marked By</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="attendanceTable">
+
+                        {% for record in attendance_records %}
+
+                            <tr class="attendance-row">
+
+                                <td>
+                                    <span class="roll-number">
+                                        {{ record.enrollment.roll_number }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="student-name">
+                                        {{ record.enrollment.student.first_name }}
+                                        {{ record.enrollment.student.last_name }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    <span class="class-name">
+                                        {{ record.enrollment.section.school_class.name }}
+                                    </span>
+                                </td>
+
+
+                                <td>
+                                    {{ record.enrollment.section.name }}
+                                </td>
+
+
+                                <td>
+                                    📅 {{ record.date|date:"d-m-Y" }}
+                                </td>
+
+
+                                <td>
+
+                                    <span class="status-badge">
+                                        {{ record.get_status_display }}
+                                    </span>
+
+                                </td>
+
+
+                                <td>
+
+                                    <span class="marked-by">
+
+                                        {% if record.marked_by %}
+
+                                            👤 {{ record.marked_by.username }}
+
+                                        {% else %}
+
+                                            —
+
+                                        {% endif %}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="7">
+
+                                    <div class="empty-state">
+
+                                        <div class="empty-icon">📭</div>
+
+                                        <h3>No Attendance Records Found</h3>
+
+                                        <p>
+                                            No attendance data is available
+                                            for the selected filters.
+                                        </p>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Search Empty Message -->
+            <div class="no-search-results" id="noSearchResults">
+
+                🔍 No matching student found.
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+
+            © School Management System | Attendance Dashboard
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Live Student Search
+        const searchInput = document.getElementById("studentSearch");
+
+        const attendanceRows = document.querySelectorAll(".attendance-row");
+
+        const noSearchResults = document.getElementById("noSearchResults");
+
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            attendanceRows.forEach(function (row) {
+
+                const rowText = row.innerText.toLowerCase();
+
+                if (rowText.includes(searchValue)) {
+
+                    row.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+
+            if (attendanceRows.length > 0 && visibleCount === 0) {
+
+                noSearchResults.style.display = "block";
+
+            } else {
+
+                noSearchResults.style.display = "none";
+
+            }
+
+        });
+
+
+        // Staggered Table Row Animation
+        attendanceRows.forEach(function (row, index) {
+
+            row.style.animationDelay = (index * 0.04) + "s";
+
+        });
+
+    </script>
+
+</body>
+</html>

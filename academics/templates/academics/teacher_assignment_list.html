@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Assignments | School ERP</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc, #e0e7ff);
+            min-height: 100vh;
+            padding: 35px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            animation: pageLoad 0.8s ease;
+        }
+
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+
+        .header {
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Main Card */
+
+        .main-card {
+            background: rgba(255,255,255,0.96);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(15,23,42,0.07);
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .top-section h2 {
+            font-size: 23px;
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+
+        .top-section p {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        /* Add Button */
+
+        .add-btn {
+            text-decoration: none;
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79,70,229,0.2);
+        }
+
+        .add-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(79,70,229,0.35);
+        }
+
+        /* Messages */
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f1f5f9;
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 15px;
+            font-size: 13px;
+            color: #475569;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            animation: rowEntry 0.6s ease both;
+        }
+
+        @keyframes rowEntry {
+            from {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        tbody tr:nth-child(2) { animation-delay: 0.2s; }
+        tbody tr:nth-child(3) { animation-delay: 0.3s; }
+        tbody tr:nth-child(4) { animation-delay: 0.4s; }
+        tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+        tbody tr:hover {
+            background: #f5f7ff;
+            transform: scale(1.005);
+        }
+
+        .employee-id {
+            color: #4f46e5;
+            font-weight: 700;
+        }
+
+        .teacher-name {
+            color: #1e293b;
+            font-weight: 600;
+        }
+
+        .subject-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 7px;
+            background: #ede9fe;
+            color: #6d28d9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .class-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 7px;
+            background: #dbeafe;
+            color: #1d4ed8;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 7px;
+            background: #ccfbf1;
+            color: #0f766e;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .year-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 7px;
+            background: #fef3c7;
+            color: #92400e;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 35px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 768px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .main-card {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .top-section {
+                align-items: flex-start;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>School Management System</h1>
+
+        <p>
+            Manage teacher subject assignments and academic responsibilities.
+        </p>
+
+    </div>
+
+    <!-- Main Card -->
+
+    <div class="main-card">
+
+        {% if messages %}
+            {% for message in messages %}
+
+                <div class="message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endif %}
+
+        <!-- Top Section -->
+
+        <div class="top-section">
+
+            <div>
+
+                <h2>Teacher Subject Assignments</h2>
+
+                <p>
+                    Assign subjects, classes and sections to teachers.
+                </p>
+
+            </div>
+
+            <a href="{% url 'teacher_assignment_create' %}"
+               class="add-btn">
+
+                + Assign Subject to Teacher
+
+            </a>
+
+        </div>
+
+        <!-- Assignment Table -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Employee ID</th>
+                        <th>Teacher</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Subject</th>
+                        <th>Academic Year</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for assignment in assignments %}
+
+                        <tr>
+
+                            <td class="employee-id">
+                                {{ assignment.teacher.employee_id }}
+                            </td>
+
+                            <td class="teacher-name">
+                                {{ assignment.teacher.user.get_full_name }}
+                            </td>
+
+                            <td>
+                                <span class="class-badge">
+                                    {{ assignment.class_subject.school_class.name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="section-badge">
+                                    {{ assignment.section.name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="subject-badge">
+                                    {{ assignment.class_subject.subject.name }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="year-badge">
+                                    {{ assignment.academic_year.name }}
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-message">
+                                No teacher assignments found.
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        School ERP Management System
+    </div>
+
+</div>
+
+</body>
+
+</html>

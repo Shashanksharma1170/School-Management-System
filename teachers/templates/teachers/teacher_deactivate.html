@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deactivate Teacher | School ERP</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc, #fee2e2);
+            color: #1e293b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 520px;
+            animation: cardEntry 0.8s ease;
+        }
+
+        @keyframes cardEntry {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 42px 35px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 20px 55px rgba(15,23,42,0.10);
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+
+        /* Warning Icon */
+
+        .icon-wrapper {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            background: #fee2e2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        .warning-icon {
+            font-size: 42px;
+            animation: shake 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239,68,68,0.25);
+            }
+
+            70% {
+                box-shadow: 0 0 0 18px rgba(239,68,68,0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239,68,68,0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: rotate(0);
+            }
+
+            25% {
+                transform: rotate(-8deg);
+            }
+
+            75% {
+                transform: rotate(8deg);
+            }
+        }
+
+        /* Heading */
+
+        h1 {
+            font-size: 26px;
+            color: #b91c1c;
+            margin-bottom: 13px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        /* Teacher Details */
+
+        .teacher-info {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            transition: 0.3s ease;
+        }
+
+        .teacher-info:hover {
+            background: #fff1f2;
+            border-color: #fecaca;
+            transform: translateY(-3px);
+        }
+
+        .teacher-info label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .teacher-info p {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Warning Message */
+
+        .warning-message {
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            gap: 13px;
+        }
+
+        .btn {
+            flex: 1;
+            text-decoration: none;
+            padding: 14px 12px;
+            border: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: white;
+            box-shadow: 0 6px 18px rgba(239,68,68,0.2);
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(239,68,68,0.35);
+        }
+
+        .cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .cancel-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-4px);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        @media(max-width: 480px) {
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="icon-wrapper">
+                <span class="warning-icon">⚠️</span>
+            </div>
+
+            <h1>Deactivate Teacher?</h1>
+
+            <p class="subtitle">
+                You are about to deactivate a teacher account.
+                Please review the information before proceeding.
+            </p>
+
+            <div class="teacher-info">
+
+                <label>Teacher Name</label>
+
+                <p>
+                    {{ teacher.user.first_name }}
+                    {{ teacher.user.last_name }}
+                </p>
+
+            </div>
+
+            <div class="warning-message">
+                <strong>Important:</strong>
+                This action will change the teacher's account status.
+                Please make sure you want to continue.
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn confirm-btn">
+                        Confirm Deactivation
+                    </button>
+
+                    <a href="{% url 'teacher_detail' teacher.pk %}"
+                       class="btn cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+            <div class="footer">
+                School ERP Management System
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

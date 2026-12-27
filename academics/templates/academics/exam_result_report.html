@@ -1,0 +1,770 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Examination Result Report | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #080d1c;
+            color: #f1f5f9;
+            min-height: 100vh;
+            padding: 35px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 15% 20%, #4338ca35, transparent 40%),
+                radial-gradient(circle at 85% 80%, #0891b235, transparent 40%),
+                #080d1c;
+        }
+
+        .orb {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .3;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+
+        .orb.one {
+            background: #6366f1;
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb.two {
+            background: #06b6d4;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            to {
+                transform: translate(100px, 80px) scale(1.3);
+            }
+        }
+
+        /* Layout */
+
+        .wrapper {
+            max-width: 1450px;
+            margin: auto;
+            animation: entrance 1s ease;
+        }
+
+        @keyframes entrance {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            font-size: 25px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            box-shadow: 0 0 30px #6366f155;
+        }
+
+        .brand h2 {
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .online {
+            padding: 11px 17px;
+            background: #10b98113;
+            color: #6ee7b7;
+            border: 1px solid #10b98145;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .online span {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            margin-right: 7px;
+            box-shadow: 0 0 10px #34d399;
+        }
+
+        /* Main panel */
+
+        .main-panel {
+            padding: 38px;
+            background: rgba(19, 29, 54, .78);
+            border: 1px solid #ffffff18;
+            border-radius: 25px;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 90px #00000065;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-panel::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #818cf8, #22d3ee, transparent);
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            color: #67e8f9;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: clamp(26px, 4vw, 38px);
+            font-weight: 900;
+            letter-spacing: -1.3px;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 span {
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, #6366f155, #ffffff10, transparent);
+            margin-bottom: 28px;
+        }
+
+        /* Filter */
+
+        .filter-box {
+            padding: 22px;
+            border: 1px solid #334155;
+            border-radius: 17px;
+            background: #0c1429a8;
+            margin-bottom: 30px;
+        }
+
+        .filter-title {
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 17px;
+        }
+
+        .filter-form {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            min-width: 250px;
+            flex: 1;
+            padding: 14px 16px;
+            border-radius: 11px;
+            border: 1px solid #334155;
+            outline: none;
+            color: white;
+            background: #111c34;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px #6366f125;
+        }
+
+        select option {
+            background: #111c34;
+        }
+
+        .filter-btn, .reset-btn {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 11px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s;
+            text-align: center;
+        }
+
+        .filter-btn {
+            background: linear-gradient(110deg, #6366f1, #0891b2);
+            color: white;
+            box-shadow: 0 8px 25px #6366f145;
+        }
+
+        .reset-btn {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid #475569;
+        }
+
+        .filter-btn:hover, .reset-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px #6366f155;
+        }
+
+        /* Report heading */
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .report-header h3 {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .report-header p {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .report-label {
+            color: #67e8f9;
+            padding: 9px 14px;
+            border: 1px solid #06b6d455;
+            background: #06b6d412;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #334155;
+            border-radius: 15px;
+            background: #0b1428;
+        }
+
+        table {
+            width: 100%;
+            min-width: 1200px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 19px 16px;
+            background: #182440;
+            color: #a5b4fc;
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 18px 16px;
+            font-size: 12px;
+            color: #cbd5e1;
+            border-bottom: 1px solid #ffffff0d;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: .3s ease;
+            animation: rowAppear .6s ease both;
+        }
+
+        @keyframes rowAppear {
+            from {
+                opacity: 0;
+                transform: translateX(-12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        tbody tr:hover {
+            background: #6366f119;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .student-name {
+            color: #f8fafc;
+            font-weight: 700;
+        }
+
+        .admission {
+            color: #818cf8;
+            font-weight: 700;
+        }
+
+        .marks {
+            color: #67e8f9;
+            font-weight: 800;
+        }
+
+        .percentage {
+            color: #c4b5fd;
+            font-weight: 800;
+        }
+
+        .grade {
+            display: inline-block;
+            min-width: 35px;
+            text-align: center;
+            padding: 6px 10px;
+            background: #6366f120;
+            border: 1px solid #818cf850;
+            color: #c4b5fd;
+            border-radius: 7px;
+            font-weight: 800;
+        }
+
+        .pass, .fail {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .pass {
+            color: #6ee7b7;
+            background: #10b98118;
+            border: 1px solid #10b98155;
+        }
+
+        .fail {
+            color: #fca5a5;
+            background: #ef444418;
+            border: 1px solid #ef444455;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 28px;
+        }
+
+        .footer span {
+            color: #818cf8;
+            font-weight: 800;
+        }
+
+        /* Scrollbar */
+
+        ::-webkit-scrollbar {
+            height: 7px;
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b1428;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #6366f1;
+            border-radius: 20px;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .main-panel {
+                padding: 23px 15px;
+            }
+
+            .filter-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            select {
+                min-width: 100%;
+            }
+
+            .filter-btn, .reset-btn {
+                width: 100%;
+            }
+
+            .heading h1 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="wrapper">
+
+    <!-- HEADER -->
+
+    <div class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">🎓</div>
+
+            <div>
+                <h2>SCHOOL ERP</h2>
+                <p>SMART MANAGEMENT SYSTEM</p>
+            </div>
+
+        </div>
+
+        <div class="online">
+            <span></span> SYSTEM ONLINE
+        </div>
+
+    </div>
+
+    <!-- MAIN PANEL -->
+
+    <div class="main-panel">
+
+        <div class="heading">
+
+            <div class="eyebrow">
+                ACADEMIC MANAGEMENT / PERFORMANCE ANALYTICS
+            </div>
+
+            <h1>Examination <span>Result Report</span></h1>
+
+            <p class="subtitle">
+                Monitor student academic performance, examination scores,
+                grades and results through your centralized school ERP.
+            </p>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- FILTER -->
+
+        <div class="filter-box">
+
+            <div class="filter-title">
+                ⚡ &nbsp; RESULT FILTERS
+            </div>
+
+            <form method="GET" class="filter-form">
+
+                <select name="exam">
+
+                    <option value="">All Examinations</option>
+
+                    {% for exam in exams %}
+
+                        <option value="{{ exam.id }}"
+                            {% if selected_exam == exam.id|stringformat:"s" %}
+                                selected
+                            {% endif %}>
+
+                            {{ exam.name }} - {{ exam.school_class }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="filter-btn">
+                    FILTER RESULTS &nbsp; →
+                </button>
+
+                <a href="{% url 'exam_result_report' %}" class="reset-btn">
+                    ↻ &nbsp; RESET
+                </a>
+
+            </form>
+
+        </div>
+
+        <!-- REPORT -->
+
+        <div class="report-header">
+
+            <div>
+                <h3>📊 Student Performance Records</h3>
+                <p>Detailed examination result database</p>
+            </div>
+
+            <div class="report-label">
+                LIVE RESULT REPORT
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Student</th>
+                        <th>Admission No.</th>
+                        <th>Examination</th>
+                        <th>Subject</th>
+                        <th>Section</th>
+                        <th>Maximum Marks</th>
+                        <th>Obtained Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                        <th>Result</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for result in results %}
+
+                    <tr>
+
+                        <td>
+                            <span class="student-name">
+                                {{ result.enrollment.student.first_name }}
+                                {{ result.enrollment.student.last_name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="admission">
+                                {{ result.enrollment.student.admission_number }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ result.exam_schedule.exam.name }}
+                        </td>
+
+                        <td>
+                            {{ result.exam_schedule.subject.name }}
+                        </td>
+
+                        <td>
+                            {{ result.exam_schedule.section }}
+                        </td>
+
+                        <td>
+                            {{ result.exam_schedule.max_marks }}
+                        </td>
+
+                        <td>
+                            <span class="marks">
+                                {{ result.obtained_marks }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="percentage">
+                                {{ result.percentage }}%
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="grade">
+                                {{ result.grade }}
+                            </span>
+                        </td>
+
+                        <td>
+
+                            {% if result.result_status == 'PASS' %}
+
+                                <span class="pass">
+                                    ✓ PASS
+                                </span>
+
+                            {% else %}
+
+                                <span class="fail">
+                                    ✕ FAIL
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="10" class="empty">
+
+                            <span class="empty-icon">📚</span>
+
+                            No examination results available.
+
+                            <br><br>
+
+                            Try selecting another examination.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="footer">
+            POWERED BY <span>SCHOOL ERP</span> · ACADEMIC INTELLIGENCE SYSTEM
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Smooth table row animation
+
+    document.querySelectorAll("tbody tr").forEach((row, index) => {
+        row.style.animationDelay = (index * 0.06) + "s";
+    });
+
+    // Cursor glow effect
+
+    document.addEventListener("mousemove", function(e) {
+
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+
+        document.querySelector(".background").style.background = `
+            radial-gradient(circle at ${x}% ${y}%,
+            #312e8140, transparent 40%),
+            radial-gradient(circle at 85% 80%,
+            #0891b235, transparent 40%),
+            #080d1c
+        `;
+
+    });
+
+</script>
+
+</body>
+</html>

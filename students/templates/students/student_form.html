@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Admission | EduSphere</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7c5cff;
+            --secondary: #00d4ff;
+            --dark: #080d20;
+            --glass: rgba(255,255,255,0.07);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1200px;
+        }
+
+        /* Animated Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            background:
+                radial-gradient(circle at 15% 20%, #30216d 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #063d59 0%, transparent 35%),
+                #080d20;
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -4;
+            background-image:
+                linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent);
+        }
+
+        /* Mouse Glow */
+
+        .mouse-glow {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(124,92,255,.16),
+                transparent 70%
+            );
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+        }
+
+        /* Floating Orbs */
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(2px);
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+            z-index: -3;
+        }
+
+        .orb.one {
+            width: 180px;
+            height: 180px;
+            background: rgba(124,92,255,.18);
+            top: 10%;
+            left: 5%;
+        }
+
+        .orb.two {
+            width: 230px;
+            height: 230px;
+            background: rgba(0,212,255,.12);
+            bottom: 10%;
+            right: 5%;
+            animation-delay: -3s;
+        }
+
+        .orb.three {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,.08);
+            top: 50%;
+            right: 20%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-35px) translateX(20px);
+            }
+        }
+
+        /* Navbar */
+
+        nav {
+            height: 85px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            backdrop-filter: blur(15px);
+            position: relative;
+            z-index: 5;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-tag {
+            padding: 9px 18px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 30px;
+            font-size: 12px;
+            color: #b9c8e8;
+            background: rgba(255,255,255,.04);
+        }
+
+        /* Main Layout */
+
+        .main-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 65px 25px 90px;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        /* Left Side */
+
+        .hero {
+            animation: slideLeft 1s ease both;
+        }
+
+        @keyframes slideLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 9px 16px;
+            background: rgba(124,92,255,.15);
+            border: 1px solid rgba(124,92,255,.35);
+            color: #c4b5fd;
+            border-radius: 30px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 65px);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #8b75ff,
+                #00d4ff,
+                #8b75ff
+            );
+            background-size: 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientMove 4s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .hero p {
+            color: #9ba9c6;
+            font-size: 15px;
+            line-height: 1.9;
+            margin-top: 25px;
+            max-width: 440px;
+        }
+
+        /* 3D School Illustration */
+
+        .school-scene {
+            height: 260px;
+            margin-top: 35px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            animation: schoolFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes schoolFloat {
+            0%, 100% {
+                transform: translateY(0) rotateX(0);
+            }
+
+            50% {
+                transform: translateY(-15px) rotateX(5deg);
+            }
+        }
+
+        .school-building {
+            position: relative;
+            width: 210px;
+            height: 145px;
+            background: linear-gradient(135deg, #7863ff, #33266f);
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 12px 12px 5px 5px;
+            box-shadow: 20px 25px 60px rgba(0,0,0,.4);
+            transform: rotateY(-12deg) rotateX(5deg);
+        }
+
+        .school-building::before {
+            content: "EDU SPHERE";
+            position: absolute;
+            top: -35px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .school-building::after {
+            content: "";
+            position: absolute;
+            left: -20px;
+            top: -25px;
+            width: calc(100% + 40px);
+            height: 30px;
+            background: linear-gradient(90deg, #00d4ff, #8065ff);
+            clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        }
+
+        .windows {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+            padding: 30px 22px;
+        }
+
+        .windows span {
+            height: 28px;
+            background: #00d4ff;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(0,212,255,.7);
+        }
+
+        .school-door {
+            position: absolute;
+            bottom: 0;
+            left: 43%;
+            width: 32px;
+            height: 55px;
+            background: #111b3a;
+            border: 2px solid #00d4ff;
+            border-bottom: 0;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 35px;
+            filter: drop-shadow(0 0 15px rgba(0,212,255,.6));
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        .book {
+            top: 5px;
+            left: 10%;
+        }
+
+        .cap {
+            top: 20px;
+            right: 10%;
+            animation-delay: -1s;
+        }
+
+        .pencil {
+            bottom: 5px;
+            right: 18%;
+            animation-delay: -2s;
+        }
+
+        @keyframes iconFloat {
+            50% {
+                transform: translateY(-20px) rotate(15deg);
+            }
+        }
+
+        /* Admission Card */
+
+        .admission-card {
+            background: rgba(255,255,255,.075);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 25px;
+            padding: 38px;
+            backdrop-filter: blur(25px);
+            box-shadow:
+                0 25px 80px rgba(0,0,0,.35),
+                inset 0 1px 1px rgba(255,255,255,.15);
+            transform-style: preserve-3d;
+            transition: transform .15s ease-out;
+            animation: cardAppear 1s ease both;
+            animation-delay: .2s;
+            position: relative;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) rotateX(10deg);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .card-heading {
+            margin-bottom: 30px;
+        }
+
+        .card-heading small {
+            color: var(--secondary);
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 11px;
+        }
+
+        .card-heading h2 {
+            font-size: 28px;
+            margin-top: 8px;
+        }
+
+        .card-heading p {
+            color: #94a3b8;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        /* Django Form Styling */
+
+        form p {
+            margin-bottom: 19px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        form p label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #d5def2;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid rgba(255,255,255,.12);
+            outline: none;
+            border-radius: 11px;
+            background: rgba(5,12,35,.65);
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .3s ease;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(0,212,255,.10),
+                        0 0 20px rgba(0,212,255,.12);
+            transform: translateY(-2px);
+        }
+
+        form input[type="file"] {
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        form input[type="checkbox"] {
+            width: auto;
+        }
+
+        form select option {
+            background: #101a35;
+            color: white;
+        }
+
+        form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        form ul.errorlist {
+            color: #ff7777;
+            font-size: 12px;
+            list-style: none;
+        }
+
+        .helptext {
+            color: #91a2c0;
+            font-size: 11px;
+        }
+
+        /* Django Messages */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            background: rgba(0,212,255,.12);
+            border: 1px solid rgba(0,212,255,.3);
+            color: #9beeff;
+        }
+
+        /* Submit Button */
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #7655ff, #00bde9);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: .3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0,190,255,.3);
+        }
+
+        .submit-btn:active {
+            transform: scale(.97);
+        }
+
+        .submit-btn::before {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 200%;
+            background: rgba(255,255,255,.25);
+            transform: rotate(25deg);
+            left: -100px;
+            top: -30px;
+            transition: .6s;
+        }
+
+        .submit-btn:hover::before {
+            left: 120%;
+        }
+
+        .secure-text {
+            text-align: center;
+            color: #71819e;
+            font-size: 11px;
+            margin-top: 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #687995;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,.07);
+        }
+
+        /* Responsive */
+
+        @media(max-width: 900px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                max-width: 650px;
+            }
+
+            .hero {
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .school-scene {
+                height: 220px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            nav {
+                padding: 0 5%;
+                height: 70px;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .nav-tag {
+                font-size: 10px;
+                padding: 7px 10px;
+            }
+
+            .main-container {
+                padding: 45px 15px;
+            }
+
+            .admission-card {
+                padding: 23px 18px;
+                border-radius: 18px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="grid-bg"></div>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+
+    <!-- Navbar -->
+
+    <nav>
+        <div class="logo">Edu<span>Sphere.</span></div>
+
+        <div class="nav-tag">
+            ✦ SCHOOL MANAGEMENT SYSTEM
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+
+    <main class="main-container">
+
+        <!-- Left Hero Section -->
+
+        <section class="hero">
+
+            <div class="badge">
+                ✦ NEXT GENERATION EDUCATION PORTAL
+            </div>
+
+            <h1>
+                Build Your<br>
+                <span class="gradient-text">
+                    Bright Future.
+                </span>
+            </h1>
+
+            <p>
+                Welcome to EduSphere School Management System.
+                Begin your academic journey with us by completing
+                the student admission registration form.
+            </p>
+
+            <!-- 3D School -->
+
+            <div class="school-scene">
+
+                <div class="floating-icon book">📚</div>
+                <div class="floating-icon cap">🎓</div>
+                <div class="floating-icon pencil">✏️</div>
+
+                <div class="school-building">
+
+                    <div class="windows">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="school-door"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Admission Form -->
+
+        <section class="admission-card" id="admissionCard">
+
+            <div class="card-heading">
+
+                <small>STUDENT REGISTRATION</small>
+
+                <h2>New Admission</h2>
+
+                <p>
+                    Fill in the details below to register a new student.
+                </p>
+
+            </div>
+
+            <!-- Django Messages -->
+
+            {% if messages %}
+                <div class="messages">
+
+                    {% for message in messages %}
+
+                        <div class="message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+            {% endif %}
+
+            <!-- Django Admission Form -->
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="submit-btn">
+                    Submit Admission →
+                </button>
+
+            </form>
+
+            <div class="secure-text">
+                🔒 Your information is protected and securely stored.
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 EduSphere School Management System.
+        All Rights Reserved.
+    </footer>
+
+
+    <!-- JavaScript Animations -->
+
+    <script>
+
+        // Mouse-following background glow
+
+        const mouseGlow = document.getElementById("mouseGlow");
+
+        document.addEventListener("mousemove", function(e) {
+
+            mouseGlow.style.left = e.clientX + "px";
+            mouseGlow.style.top = e.clientY + "px";
+
+        });
+
+
+        // 3D Card Tilt Effect
+
+        const card = document.getElementById("admissionCard");
+
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            card.addEventListener("mousemove", function(e) {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                card.style.transform =
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+            });
+
+            card.addEventListener("mouseleave", function() {
+
+                card.style.transform =
+                    "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+
+            });
+
+        }
+
+
+        // Smooth focus animation for form fields
+
+        const fields = document.querySelectorAll(
+            "form input, form select, form textarea"
+        );
+
+        fields.forEach(function(field) {
+
+            field.addEventListener("focus", function() {
+
+                this.style.background = "rgba(20,35,75,.9)";
+
+            });
+
+            field.addEventListener("blur", function() {
+
+                this.style.background = "rgba(5,12,35,.65)";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

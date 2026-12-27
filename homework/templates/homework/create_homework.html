@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Homework | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 50px 20px;
+            color: white;
+            background: #080e20;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .45;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #2563eb;
+            top: -150px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #9333ea;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(90px, 70px) scale(1.2); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 40px;
+            position: relative;
+            background: rgba(255,255,255,.07);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.4);
+            animation: appear .8s cubic-bezier(.2,.8,.2,1);
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .top-line {
+            width: 75px;
+            height: 5px;
+            border-radius: 10px;
+            background: linear-gradient(90deg,#38bdf8,#a78bfa);
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px #6366f1;
+        }
+
+        .header {
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+            background: linear-gradient(90deg,#fff,#93c5fd,#c4b5fd);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #a5b4fc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 7px 13px;
+            margin-bottom: 17px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            color: #7dd3fc;
+            background: rgba(14,165,233,.12);
+            border: 1px solid rgba(56,189,248,.25);
+            border-radius: 30px;
+        }
+
+        /* Messages */
+
+        .messages {
+            padding: 15px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            background: rgba(34,197,94,.13);
+            border: 1px solid rgba(34,197,94,.35);
+            color: #86efac;
+            animation: appear .5s ease;
+        }
+
+        .errors {
+            color: #fca5a5;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* Form */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: fieldIn .7s ease both;
+        }
+
+        .field:nth-child(2) { animation-delay: .08s; }
+        .field:nth-child(3) { animation-delay: .13s; }
+        .field:nth-child(4) { animation-delay: .18s; }
+
+        @keyframes fieldIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #e0e7ff;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(148,163,184,.25);
+            outline: none;
+            background: rgba(15,23,42,.75);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            transition: .3s ease;
+        }
+
+        input:hover, select:hover, textarea:hover {
+            border-color: rgba(96,165,250,.7);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 4px rgba(59,130,246,.15),
+                        0 0 22px rgba(59,130,246,.15);
+            transform: translateY(-2px);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #64748b;
+        }
+
+        select option {
+            background: #111c35;
+            color: white;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        input[type="file"] {
+            cursor: pointer;
+            border-style: dashed;
+            padding: 18px;
+        }
+
+        input[type="file"]::file-selector-button {
+            padding: 9px 14px;
+            margin-right: 12px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            background: #4f46e5;
+            cursor: pointer;
+        }
+
+        /* Submit */
+
+        .btn {
+            width: 100%;
+            margin-top: 32px;
+            padding: 16px;
+            border: none;
+            border-radius: 13px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            background: linear-gradient(110deg,#2563eb,#7c3aed,#2563eb);
+            background-size: 200% auto;
+            box-shadow: 0 10px 30px rgba(79,70,229,.3);
+            transition: .35s ease;
+        }
+
+        .btn:hover {
+            background-position: right center;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(99,102,241,.45);
+        }
+
+        .btn:active {
+            transform: scale(.98);
+        }
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.1);
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width:600px) {
+            body { padding: 20px 12px; }
+
+            .container { padding: 25px 19px; }
+
+            .form-grid { grid-template-columns: 1fr; }
+
+            .full { grid-column: auto; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-line"></div>
+
+    <div class="header">
+        <div class="tag">SCHOOL ERP • ACADEMIC MODULE</div>
+
+        <h1>📚 Create New Homework</h1>
+
+        <p class="subtitle">
+            Create and assign homework to your students.
+            Manage academic tasks efficiently.
+        </p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <div class="form-grid">
+
+            {% for field in form %}
+
+                <div class="field {% if field.name == 'description' or field.name == 'attachment' %}full{% endif %}">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small style="color:#94a3b8;">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="errors">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit" class="btn">
+            Assign Homework &nbsp; → 
+        </button>
+
+    </form>
+
+    <a href="{% url 'homework_list' %}" class="back">
+        ← &nbsp; View All Homework
+    </a>
+
+    <div class="footer">
+        POWERED BY SCHOOL ERP MANAGEMENT SYSTEM
+    </div>
+
+</div>
+
+</body>
+</html>

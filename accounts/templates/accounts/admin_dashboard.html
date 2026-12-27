@@ -1,0 +1,702 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPS | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #070b18;
+            --card: rgba(20, 29, 54, 0.72);
+            --border: rgba(148, 163, 184, 0.15);
+            --muted: #94a3b8;
+            --blue: #6366f1;
+            --cyan: #22d3ee;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(150px);
+            z-index: -1;
+            pointer-events: none;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            width: 450px;
+            height: 450px;
+            background: #4f46e5;
+            opacity: .20;
+            top: -180px;
+            left: -120px;
+        }
+
+        body::after {
+            width: 400px;
+            height: 400px;
+            background: #0891b2;
+            opacity: .15;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 80px); }
+        }
+
+        /* Navbar */
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 17px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 16, 32, .78);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            animation: slideDown .7s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            font-size: 20px;
+            font-weight: 800;
+            box-shadow: 0 0 25px #6366f155;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .logout {
+            background: rgba(220, 38, 38, .12);
+            border: 1px solid rgba(239, 68, 68, .3);
+            color: #fca5a5;
+            text-decoration: none;
+            padding: 11px 19px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .logout:hover {
+            background: #dc2626;
+            color: white;
+            box-shadow: 0 0 25px #dc262655;
+            transform: translateY(-3px);
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+            padding: 55px 25px;
+        }
+
+        /* Welcome Section */
+
+        .welcome {
+            margin-bottom: 45px;
+            animation: fadeUp .8s ease;
+        }
+
+        .welcome-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border: 1px solid #6366f144;
+            background: #6366f115;
+            color: #a5b4fc;
+            border-radius: 30px;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            background: #22d3ee;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22d3ee;
+        }
+
+        .welcome h1 {
+            font-size: clamp(30px, 5vw, 45px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 13px;
+        }
+
+        .welcome h1 span {
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .welcome p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Section Heading */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .section-heading h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .section-heading span {
+            color: #64748b;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* Cards Grid */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            min-height: 190px;
+            padding: 25px;
+            border-radius: 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(15px);
+            text-decoration: none;
+            color: white;
+            transition: transform .35s ease,
+                        border-color .35s ease,
+                        box-shadow .35s ease;
+            animation: fadeUp .7s ease backwards;
+        }
+
+        /* Individual Entrance Delays */
+
+        .card:nth-child(1) { animation-delay: .10s; }
+        .card:nth-child(2) { animation-delay: .16s; }
+        .card:nth-child(3) { animation-delay: .22s; }
+        .card:nth-child(4) { animation-delay: .28s; }
+        .card:nth-child(5) { animation-delay: .34s; }
+        .card:nth-child(6) { animation-delay: .40s; }
+        .card:nth-child(7) { animation-delay: .46s; }
+        .card:nth-child(8) { animation-delay: .52s; }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #6366f125, transparent 70%);
+            right: -80px;
+            top: -100px;
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-9px);
+            border-color: #818cf866;
+            box-shadow: 0 15px 45px #4f46e522;
+        }
+
+        .card:hover::before {
+            transform: scale(1.8);
+        }
+
+        /* Card Icon */
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #6366f133, #06b6d422);
+            border: 1px solid #818cf833;
+            font-size: 27px;
+            margin-bottom: 23px;
+            transition: .35s;
+        }
+
+        .card:hover .icon {
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 0 25px #6366f144;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .arrow {
+            position: absolute;
+            right: 24px;
+            bottom: 23px;
+            color: #818cf8;
+            font-size: 20px;
+            transition: .3s;
+        }
+
+        .card:hover .arrow {
+            transform: translateX(5px);
+            color: #22d3ee;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 55px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .footer span {
+            color: #818cf8;
+        }
+
+        /* Animations */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 15px 18px;
+            }
+
+            .container {
+                padding: 35px 18px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .card {
+                min-height: 175px;
+                padding: 22px;
+            }
+
+            .welcome h1 {
+                letter-spacing: -1px;
+            }
+
+            .footer {
+                flex-direction: column;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+
+
+
+ .dashboard-card {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #1e293b, #111c32);
+        border: 1px solid rgba(96, 165, 250, 0.2);
+        border-radius: 18px;
+        padding: 26px;
+        transition: all 0.4s ease;
+        animation: cardEnter 0.8s ease both;
+    }
+
+    .dashboard-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 2px;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            #60a5fa,
+            #a78bfa,
+            transparent
+        );
+        transition: left 0.7s ease;
+    }
+
+    .dashboard-card:hover::before {
+        left: 100%;
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-9px) scale(1.02);
+        border-color: #60a5fa;
+        box-shadow: 0 15px 40px rgba(59, 130, 246, 0.2);
+    }
+
+    .dashboard-card h3 {
+        color: #f8fafc;
+        font-size: 21px;
+        margin-bottom: 12px;
+        transition: 0.3s ease;
+    }
+
+    .dashboard-card:hover h3 {
+        color: #60a5fa;
+    }
+
+    .dashboard-card p {
+        color: #94a3b8;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 22px;
+    }
+
+    .dashboard-card a {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: #60a5fa;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+
+    .dashboard-card a:hover {
+        color: #c084fc;
+        gap: 15px;
+    }
+
+    @keyframes cardEnter {
+        from {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="brand">
+
+        <div class="logo">B</div>
+
+        <div>
+            <h2>BPS SCHOOL</h2>
+            <p>SMART SCHOOL MANAGEMENT</p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'logout' %}" class="logout">
+        ↗ Logout
+    </a>
+
+</nav>
+
+
+<!-- Main Dashboard -->
+
+<div class="container">
+
+    <!-- Welcome -->
+
+    <section class="welcome">
+
+        <div class="welcome-tag">
+            <span class="live-dot"></span>
+            ADMIN CONTROL CENTER
+        </div>
+
+        <h1>
+            Welcome back,
+            <span>{{ request.user.first_name|default:request.user.username }}</span>
+            👋
+        </h1>
+
+        <p>
+            Your school's operations, all in one place.
+            Manage students, academics, fees and more with BPS School ERP.
+        </p>
+
+    </section>
+
+
+    <!-- Management Section -->
+
+    <div class="section-heading">
+
+        <h2>School Management</h2>
+
+        <span>8 MANAGEMENT MODULES</span>
+
+    </div>
+
+
+    <!-- Management Cards -->
+
+    <div class="grid">
+
+        <a href="/admin/" class="card">
+
+            <div class="icon">⚙️</div>
+
+            <h3>School Administration</h3>
+
+            <p>Manage users, records and complete school data.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'student_list' %}" class="card">
+
+            <div class="icon">🎓</div>
+
+            <h3>Students</h3>
+
+            <p>Manage student admissions, profiles and academic information.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'parent_list' %}" class="card">
+
+            <div class="icon">👨‍👩‍👧</div>
+
+            <h3>Parents</h3>
+
+            <p>View and manage parent information and student relationships.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'notice_list' %}" class="card">
+
+            <div class="icon">📢</div>
+
+            <h3>Notices</h3>
+
+            <p>Publish important announcements and school updates.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'fee_structure_list' %}" class="card">
+
+            <div class="icon">💰</div>
+
+            <h3>Fee Management</h3>
+
+            <p>Manage fee structures and student fee information.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'homework_list' %}" class="card">
+
+            <div class="icon">📚</div>
+
+            <h3>Homework</h3>
+
+            <p>Manage assignments, homework and student submissions.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'attendance_mark' %}" class="card">
+
+            <div class="icon">📋</div>
+
+            <h3>Attendance</h3>
+
+            <p>Monitor and manage daily student attendance records.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+
+        <a href="{% url 'exam_result_report' %}" class="card">
+
+            <div class="icon">📝</div>
+
+            <h3>Examination</h3>
+
+            <p>Manage examination results, marks and academic reports.</p>
+
+            <span class="arrow">↗</span>
+
+        </a>
+
+    </div>
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+
+   <div class="dashboard-card">
+    <h3>💰 Financial Dashboard</h3>
+
+    <p>
+        View fee collections, expenses and net cash surplus.
+    </p>
+
+    <a href="{% url 'financial_dashboard' %}">
+        Open Financial Dashboard <span>→</span>
+    </a>
+</div>
+
+
+
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>© 2026 <span>BPS School ERP</span>. All Rights Reserved.</p>
+
+        <p>Designed for Smarter School Management ✦</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

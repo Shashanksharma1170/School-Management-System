@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Link Parent With Student | AI School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #080b18;
+            color: white;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 18px;
+        }
+
+        /* Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background:
+                radial-gradient(circle at 15% 20%, #432080, transparent 38%),
+                radial-gradient(circle at 85% 25%, #064e68, transparent 38%),
+                radial-gradient(circle at 50% 90%, #32145e, transparent 40%),
+                #080b18;
+            animation: bgMove 12s infinite alternate;
+        }
+
+        @keyframes bgMove {
+            from { filter: hue-rotate(0deg); }
+            to { filter: hue-rotate(35deg); }
+        }
+
+        .orb {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .4;
+            z-index: -2;
+            animation: float 9s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        .orb1 {
+            background: #9333ea;
+            top: -80px;
+            left: -80px;
+        }
+
+        .orb2 {
+            background: #0891b2;
+            bottom: -80px;
+            right: -80px;
+            animation-delay: 2s;
+        }
+
+        .orb3 {
+            background: #6366f1;
+            top: 45%;
+            left: 70%;
+            width: 180px;
+            height: 180px;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(90px, -70px) scale(1.3); }
+        }
+
+        /* Mouse glow */
+
+        .mouse-glow {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139,92,246,.14), transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Main layout */
+
+        .main-container {
+            width: 100%;
+            max-width: 1000px;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 28px;
+            overflow: hidden;
+            background: rgba(255,255,255,.045);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 30px 100px rgba(0,0,0,.4);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Left panel */
+
+        .left-panel {
+            padding: 50px 35px;
+            background: linear-gradient(
+                145deg,
+                rgba(139,92,246,.18),
+                rgba(6,182,212,.08)
+            );
+            border-right: 1px solid rgba(255,255,255,.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #9333ea, #06b6d4);
+            box-shadow: 0 0 30px rgba(139,92,246,.4);
+        }
+
+        .illustration {
+            text-align: center;
+            margin: 50px 0;
+        }
+
+        .family-icon {
+            width: 170px;
+            height: 170px;
+            margin: auto;
+            display: grid;
+            place-items: center;
+            font-size: 78px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(139,92,246,.3),
+                rgba(6,182,212,.05)
+            );
+            border: 1px solid rgba(255,255,255,.15);
+            box-shadow:
+                0 0 50px rgba(139,92,246,.15),
+                inset 0 0 35px rgba(255,255,255,.05);
+            animation: pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                box-shadow: 0 0 30px rgba(139,92,246,.15);
+            }
+            50% {
+                transform: translateY(-12px) scale(1.05);
+                box-shadow: 0 0 60px rgba(139,92,246,.3);
+            }
+        }
+
+        .left-panel h2 {
+            font-size: 28px;
+            line-height: 1.3;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .left-panel h2 span {
+            background: linear-gradient(90deg, #c084fc, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .left-panel p {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #a5b4fc;
+        }
+
+        .left-footer {
+            color: #64748b;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* Right panel */
+
+        .right-panel {
+            padding: 48px 42px;
+        }
+
+        .top-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #c4b5fd;
+            margin-bottom: 17px;
+        }
+
+        .top-label span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #a78bfa;
+            box-shadow: 0 0 12px #a78bfa;
+        }
+
+        .right-panel h1 {
+            font-size: 31px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #c084fc, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            color: #94a3b8;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Form errors */
+
+        .non-field-errors,
+        .field-errors {
+            color: #fca5a5;
+            font-size: 11px;
+            margin-top: 8px;
+            list-style: none;
+        }
+
+        .non-field-errors {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: rgba(239,68,68,.1);
+            border: 1px solid rgba(239,68,68,.25);
+        }
+
+        /* Form fields */
+
+        form p {
+            margin-bottom: 23px;
+            animation: fieldAppear .7s both;
+        }
+
+        form p:nth-of-type(2) {
+            animation-delay: .1s;
+        }
+
+        form p:nth-of-type(3) {
+            animation-delay: .2s;
+        }
+
+        @keyframes fieldAppear {
+            from {
+                opacity: 0;
+                transform: translateX(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px 16px;
+            background: rgba(255,255,255,.055);
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 12px;
+            outline: none;
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .35s;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        select option {
+            background: #15172a;
+            color: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #a78bfa;
+            background: rgba(139,92,246,.09);
+            box-shadow: 0 0 0 4px rgba(139,92,246,.12),
+                        0 0 25px rgba(139,92,246,.12);
+            transform: translateY(-2px);
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: rgba(167,139,250,.5);
+        }
+
+        /* Submit button */
+
+        .submit-btn {
+            width: 100%;
+            border: none;
+            padding: 17px;
+            border-radius: 13px;
+            color: white;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            background: linear-gradient(110deg, #9333ea, #6366f1, #0891b2);
+            background-size: 200%;
+            box-shadow: 0 10px 30px rgba(139,92,246,.25);
+            transition: .4s;
+            margin-top: 5px;
+        }
+
+        .submit-btn:hover {
+            background-position: right;
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(139,92,246,.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(.97);
+        }
+
+        /* Back button */
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .back-link:hover {
+            color: #c4b5fd;
+            transform: translateX(-4px);
+        }
+
+        .security {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            align-items: center;
+            margin-top: 27px;
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 750px) {
+
+            .main-container {
+                grid-template-columns: 1fr;
+                max-width: 520px;
+            }
+
+            .left-panel {
+                padding: 28px;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,.08);
+            }
+
+            .illustration {
+                margin: 30px 0;
+            }
+
+            .family-icon {
+                width: 110px;
+                height: 110px;
+                font-size: 50px;
+            }
+
+            .left-panel h2 {
+                font-size: 23px;
+            }
+
+            .left-footer {
+                margin-top: 25px;
+            }
+
+            .right-panel {
+                padding: 35px 25px;
+            }
+
+            .right-panel h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="mouse-glow" id="mouseGlow"></div>
+
+    <div class="main-container">
+
+        <!-- LEFT PANEL -->
+
+        <div class="left-panel">
+
+            <div class="logo">
+
+                <div class="logo-icon">🎓</div>
+
+                <span>BPS</span>
+
+            </div>
+
+            <div class="illustration">
+
+                <div class="family-icon">
+                    👨‍👩‍👧
+                </div>
+
+                <h2 style="margin-top:30px;">
+                    Connecting <span>Families</span>
+                </h2>
+
+                <p>
+                    Build a stronger school community by
+                    connecting parents with their children
+                    through an intelligent management system.
+                </p>
+
+            </div>
+
+            <div class="left-footer">
+                INTELLIGENT EDUCATION MANAGEMENT
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+
+        <div class="right-panel">
+
+            <div class="top-label">
+                <span></span>
+                FAMILY MANAGEMENT MODULE
+            </div>
+
+            <h1>
+                Link <span class="gradient-text">Parent</span><br>
+                With Student
+            </h1>
+
+            <p class="description">
+                Create a parent-student connection by
+                selecting the appropriate student, parent
+                and relationship details below.
+            </p>
+
+            <!-- DJANGO FORM -->
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="non-field-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <p>
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small style="display:block; color:#94a3b8; font-size:10px; margin-top:7px;">
+                                {{ field.help_text }}
+                            </small>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            <div class="field-errors">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </p>
+
+                {% endfor %}
+
+                <button type="submit" class="submit-btn">
+                    ✦ LINK PARENT WITH STUDENT
+                </button>
+
+            </form>
+
+            <a href="{% url 'student_parent_list' %}" class="back-link">
+                ← Back to Relationships
+            </a>
+
+            <div class="security">
+                🔒 SECURE SCHOOL MANAGEMENT SYSTEM
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Mouse-follow glow
+
+        const glow = document.getElementById("mouseGlow");
+
+        document.addEventListener("mousemove", function(e) {
+
+            glow.style.left = e.clientX + "px";
+            glow.style.top = e.clientY + "px";
+
+        });
+
+        // Automatically style Django generated form fields
+
+        document.querySelectorAll("input, select, textarea").forEach(field => {
+
+            field.addEventListener("focus", function() {
+                this.parentElement.style.transition = "0.3s";
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

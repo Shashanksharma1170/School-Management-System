@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPS | Assign Student Fee</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #070b18;
+            --card: rgba(20, 29, 54, 0.78);
+            --border: rgba(148, 163, 184, 0.15);
+            --muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 35px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(150px);
+            z-index: -1;
+            pointer-events: none;
+            animation: float 10s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #4f46e5;
+            opacity: .20;
+            top: -160px;
+            left: -130px;
+        }
+
+        body::after {
+            background: #0891b2;
+            opacity: .15;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 70px); }
+        }
+
+        .container {
+            max-width: 780px;
+            margin: auto;
+        }
+
+        /* Branding */
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 55px;
+            animation: slideDown .7s ease;
+        }
+
+        .logo {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            font-size: 21px;
+            font-weight: 800;
+            box-shadow: 0 0 25px #6366f155;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        /* Heading */
+
+        .header {
+            margin-bottom: 30px;
+            animation: fadeUp .7s ease;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            background: #6366f115;
+            border: 1px solid #6366f144;
+            color: #a5b4fc;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .dot {
+            height: 7px;
+            width: 7px;
+            border-radius: 50%;
+            background: #22d3ee;
+            box-shadow: 0 0 10px #22d3ee;
+        }
+
+        .header h1 {
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Form Card */
+
+        .form-card {
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 32px;
+            border-radius: 22px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 80px #00000035;
+            animation: fadeUp .9s ease;
+        }
+
+        .form-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #6366f1, #22d3ee, transparent);
+        }
+
+        .form-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        /* Form Fields */
+
+        .form-group {
+            margin-bottom: 23px;
+            animation: fadeUp .6s ease backwards;
+        }
+
+        .form-group:nth-child(2) { animation-delay: .1s; }
+        .form-group:nth-child(3) { animation-delay: .2s; }
+        .form-group:nth-child(4) { animation-delay: .3s; }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 15px;
+            background: rgba(7, 11, 24, .75);
+            color: white;
+            border: 1px solid #47556988;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px #6366f122,
+                        0 0 20px #6366f122;
+            background: #111a31;
+        }
+
+        input:hover,
+        select:hover,
+        textarea:hover {
+            border-color: #64748b;
+        }
+
+        select option {
+            background: #0f172a;
+            color: white;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        /* Errors */
+
+        .error {
+            color: #fca5a5;
+            margin-top: 8px;
+            font-size: 12px;
+        }
+
+        .error ul {
+            padding-left: 18px;
+        }
+
+        /* Submit Button */
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 8px;
+            background: linear-gradient(110deg, #4f46e5, #6366f1, #0891b2);
+            background-size: 200% 200%;
+            border: 1px solid #818cf866;
+            border-radius: 11px;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 8px 25px #4f46e544;
+            animation: gradientFlow 4s ease infinite;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px #6366f177;
+        }
+
+        .btn:active {
+            transform: scale(.98);
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Back Link */
+
+        .back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            color: #a5b4fc;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back:hover {
+            color: #22d3ee;
+            transform: translateX(-5px);
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 55px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: #64748b;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* Animations */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            .brand {
+                margin-bottom: 40px;
+            }
+
+            .form-card {
+                padding: 22px 18px;
+                border-radius: 16px;
+            }
+
+            .header h1 {
+                letter-spacing: -1px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- BPS Branding -->
+
+    <div class="brand">
+
+        <div class="logo">B</div>
+
+        <div>
+            <h2>BPS SCHOOL</h2>
+            <p>SMART SCHOOL MANAGEMENT</p>
+        </div>
+
+    </div>
+
+
+    <!-- Heading -->
+
+    <div class="header">
+
+        <div class="tag">
+            <span class="dot"></span>
+            FEE MANAGEMENT SYSTEM
+        </div>
+
+        <h1>Assign <span>Student Fee.</span></h1>
+
+        <p>
+            Assign the appropriate fee structure to an enrolled student
+            and manage school fee records efficiently.
+        </p>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <div class="form-card">
+
+        <h3 class="form-title">Student Fee Details</h3>
+
+        <p class="form-subtitle">
+            Select the student and fee structure to complete the assignment.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="error">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn">
+                ✦ Assign Fee →
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <a href="{% url 'fee_structure_list' %}" class="back">
+        ← Back to Fee Structures
+    </a>
+
+
+    <div class="footer">
+        © 2026 BPS School ERP. All Rights Reserved.
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Timetable | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #080d1c;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 18px;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .4;
+            z-index: -1;
+            animation: float 8s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            background: #5145ff;
+            top: -120px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #00d4ff;
+            bottom: -120px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(70px, 60px);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            padding: 40px;
+            background: rgba(255,255,255,.055);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.4);
+            animation: slideUp .8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Header */
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .icon-box {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 34px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #6558ff, #a855f7);
+            box-shadow: 0 10px 35px rgba(101,88,255,.4);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 35px rgba(101,88,255,.3);
+            }
+            50% {
+                box-shadow: 0 10px 50px rgba(168,85,247,.7);
+            }
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .header h1 span {
+            color: #929aff;
+        }
+
+        .header p {
+            color: #929bb5;
+            font-size: 13px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        /* Form */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 23px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: fadeIn .7s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #c4caff;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 11px;
+            outline: none;
+            border: 1px solid rgba(255,255,255,.13);
+            background: rgba(255,255,255,.07);
+            color: white;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .3s ease;
+        }
+
+        select option {
+            background: #151d35;
+            color: white;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #8175ff;
+            box-shadow: 0 0 0 4px rgba(129,117,255,.13);
+            background: rgba(255,255,255,.1);
+            transform: translateY(-2px);
+        }
+
+        input::placeholder {
+            color: #77819c;
+        }
+
+        /* Django Errors */
+
+        .errorlist {
+            list-style: none;
+            color: #fca5a5;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .non-field-errors {
+            color: #fca5a5;
+            background: rgba(239,68,68,.1);
+            border: 1px solid rgba(239,68,68,.3);
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 32px;
+        }
+
+        button, .cancel-btn {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border-radius: 11px;
+            border: none;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .save-btn {
+            color: white;
+            background: linear-gradient(120deg, #6558ff, #a855f7);
+            box-shadow: 0 8px 25px rgba(101,88,255,.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(101,88,255,.55);
+        }
+
+        .cancel-btn {
+            color: #d1d5e8;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255,255,255,.15);
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            color: #727e9c;
+            font-size: 11px;
+            margin-top: 30px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 600px) {
+
+            .container {
+                padding: 25px 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <div class="icon-box">
+            📅
+        </div>
+
+        <h1>School<span>ERP</span></h1>
+
+        <p>
+            Create Weekly Timetable
+            <br>
+            Organize teachers, subjects and classroom schedules.
+        </p>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="non-field-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+
+        <div class="form-grid">
+
+            <!-- Teacher Assignment -->
+
+            <div class="form-group full">
+
+                <label>👨‍🏫 Teacher Subject Assignment</label>
+
+                {{ form.assignment }}
+
+                {{ form.assignment.errors }}
+
+            </div>
+
+
+            <!-- Day -->
+
+            <div class="form-group">
+
+                <label>📆 Select Day</label>
+
+                {{ form.day }}
+
+                {{ form.day.errors }}
+
+            </div>
+
+
+            <!-- Period -->
+
+            <div class="form-group">
+
+                <label>🔢 Period Number</label>
+
+                {{ form.period_number }}
+
+                {{ form.period_number.errors }}
+
+            </div>
+
+
+            <!-- Start Time -->
+
+            <div class="form-group">
+
+                <label>🕘 Start Time</label>
+
+                {{ form.start_time }}
+
+                {{ form.start_time.errors }}
+
+            </div>
+
+
+            <!-- End Time -->
+
+            <div class="form-group">
+
+                <label>🕒 End Time</label>
+
+                {{ form.end_time }}
+
+                {{ form.end_time.errors }}
+
+            </div>
+
+
+            <!-- Room Number -->
+
+            <div class="form-group full">
+
+                <label>🏫 Room Number</label>
+
+                {{ form.room_number }}
+
+                {{ form.room_number.errors }}
+
+            </div>
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="button-group">
+
+            <button type="submit" class="save-btn">
+                ✓ Save Timetable
+            </button>
+
+            <a href="{% url 'timetable_list' %}" class="cancel-btn">
+                ← Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <div class="footer">
+        © 2026 School ERP | Intelligent Academic Management System
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Profile | School ERP</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc, #e0e7ff);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            animation: pageLoad 0.8s ease;
+        }
+
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 30px;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* Profile Card */
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .profile-banner {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            padding: 35px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-banner::before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 35px solid rgba(255,255,255,0.08);
+            border-radius: 50%;
+            right: -50px;
+            top: -100px;
+        }
+
+        .profile-banner h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .profile-banner p {
+            font-size: 14px;
+            opacity: 0.85;
+            position: relative;
+        }
+
+        /* Profile Information */
+
+        .profile-content {
+            padding: 35px;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            margin-bottom: 22px;
+            color: #1e293b;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid #edf0f5;
+            transition: all 0.3s ease;
+            animation: fadeUp 0.7s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .detail-box:nth-child(1) { animation-delay: 0.1s; }
+        .detail-box:nth-child(2) { animation-delay: 0.2s; }
+        .detail-box:nth-child(3) { animation-delay: 0.3s; }
+        .detail-box:nth-child(4) { animation-delay: 0.4s; }
+        .detail-box:nth-child(5) { animation-delay: 0.5s; }
+        .detail-box:nth-child(6) { animation-delay: 0.6s; }
+        .detail-box:nth-child(7) { animation-delay: 0.7s; }
+        .detail-box:nth-child(8) { animation-delay: 0.8s; }
+        .detail-box:nth-child(9) { animation-delay: 0.9s; }
+
+        .detail-box:hover {
+            transform: translateY(-5px);
+            background: #eef2ff;
+            border-color: #c7d2fe;
+            box-shadow: 0 8px 20px rgba(79,70,229,0.08);
+        }
+
+        .detail-box label {
+            display: block;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 9px;
+        }
+
+        .detail-box p {
+            font-size: 14px;
+            color: #334155;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Action Buttons */
+
+        .action-buttons {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: white;
+            box-shadow: 0 5px 15px rgba(59,130,246,0.2);
+        }
+
+        .back-btn {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .deactivate-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 5px 15px rgba(239,68,68,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .edit-btn:hover {
+            box-shadow: 0 9px 22px rgba(59,130,246,0.35);
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .deactivate-btn:hover {
+            box-shadow: 0 9px 22px rgba(239,68,68,0.3);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 650px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .profile-content {
+                padding: 22px 16px;
+            }
+
+            .profile-banner {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                text-align: center;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>School Management System</h1>
+        <p>Teacher information and staff management dashboard.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-banner">
+
+            <h2>Teacher Profile</h2>
+
+            <p>
+                Employee ID: {{ teacher.employee_id }}
+            </p>
+
+        </div>
+
+        <div class="profile-content">
+
+            <h3 class="section-heading">
+                Personal Information
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <label>Employee ID</label>
+                    <p>{{ teacher.employee_id }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Full Name</label>
+                    <p>
+                        {{ teacher.user.first_name }}
+                        {{ teacher.user.last_name }}
+                    </p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Email Address</label>
+                    <p>{{ teacher.user.email }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Phone Number</label>
+                    <p>{{ teacher.user.phone }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Address</label>
+                    <p>{{ teacher.user.address }}</p>
+                </div>
+
+            </div>
+
+            <br><br>
+
+            <h3 class="section-heading">
+                Professional Information
+            </h3>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <label>Qualification</label>
+                    <p>{{ teacher.qualification }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Designation</label>
+                    <p>{{ teacher.designation }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Joining Date</label>
+                    <p>{{ teacher.joining_date }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <label>Employment Status</label>
+                    <p>
+                        <span class="status-badge">
+                            {{ teacher.get_status_display }}
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <a href="{% url 'teacher_edit' teacher.pk %}"
+                   class="btn edit-btn">
+                    ✏️ Edit Teacher
+                </a>
+
+                <a href="{% url 'teacher_list' %}"
+                   class="btn back-btn">
+                    ← Back to Teachers
+                </a>
+
+                {% if teacher.status == 'ACTIVE' %}
+
+                    <a href="{% url 'teacher_deactivate' teacher.pk %}"
+                       class="btn deactivate-btn">
+                        Deactivate Teacher
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        School ERP Management System
+    </div>
+
+</div>
+
+</body>
+</html>

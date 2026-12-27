@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Homework | School ERP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    padding: 40px 18px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    background: #080e20;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 430px;
+    height: 430px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .4;
+    z-index: -1;
+    pointer-events: none;
+    animation: float 9s infinite alternate ease-in-out;
+}
+
+body::before {
+    background: #2563eb;
+    top: -150px;
+    left: -100px;
+}
+
+body::after {
+    background: #9333ea;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    to {
+        transform: translate(90px,70px) scale(1.2);
+    }
+}
+
+/* Main Container */
+
+.container {
+    max-width: 760px;
+    margin: 20px auto;
+    padding: 38px;
+    position: relative;
+    background: rgba(255,255,255,.075);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.35);
+    animation: appear .8s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.top-line {
+    width: 75px;
+    height: 5px;
+    border-radius: 10px;
+    background: linear-gradient(90deg,#38bdf8,#a78bfa);
+    margin-bottom: 25px;
+    box-shadow: 0 0 20px #6366f1;
+}
+
+/* Header */
+
+.tag {
+    display: inline-block;
+    padding: 8px 13px;
+    border-radius: 30px;
+    color: #7dd3fc;
+    background: rgba(14,165,233,.12);
+    border: 1px solid rgba(56,189,248,.25);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+h1 {
+    font-size: clamp(26px,4vw,35px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg,#fff,#93c5fd,#c4b5fd);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+/* Homework Information */
+
+.homework-info {
+    margin: 30px 0;
+    padding: 23px;
+    border-radius: 16px;
+    background: rgba(15,23,42,.55);
+    border: 1px solid rgba(96,165,250,.2);
+    position: relative;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.homework-info:hover {
+    border-color: rgba(96,165,250,.55);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(37,99,235,.12);
+}
+
+.info-label {
+    color: #60a5fa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.homework-info h3 {
+    font-size: 21px;
+    color: #f1f5f9;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.homework-info p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.info-divider {
+    height: 1px;
+    background: rgba(255,255,255,.1);
+    margin: 18px 0;
+}
+
+.info-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.info-chip {
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: rgba(59,130,246,.12);
+    color: #bfdbfe;
+    font-size: 11px;
+    border: 1px solid rgba(96,165,250,.15);
+}
+
+/* Messages */
+
+.message {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    color: #86efac;
+    background: rgba(34,197,94,.13);
+    border: 1px solid rgba(34,197,94,.3);
+    font-size: 13px;
+}
+
+/* Form */
+
+.form-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+    animation: slideUp .7s ease both;
+}
+
+.form-group:nth-child(2) {
+    animation-delay: .12s;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #dbeafe;
+    margin-bottom: 10px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 11px;
+    border: 1px solid rgba(148,163,184,.3);
+    outline: none;
+    background: rgba(15,23,42,.75);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    transition: .3s ease;
+}
+
+textarea {
+    min-height: 160px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+input:focus, textarea:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(59,130,246,.15),
+                0 0 20px rgba(59,130,246,.15);
+    transform: translateY(-2px);
+}
+
+textarea::placeholder {
+    color: #64748b;
+}
+
+input[type="file"] {
+    cursor: pointer;
+    padding: 17px;
+    border-style: dashed;
+    background: rgba(30,41,59,.7);
+}
+
+input[type="file"]::file-selector-button {
+    padding: 10px 14px;
+    margin-right: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #4f46e5;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.error {
+    color: #fca5a5;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.error ul {
+    list-style: none;
+}
+
+/* Submit Button */
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(110deg,#2563eb,#7c3aed,#2563eb);
+    background-size: 200% auto;
+    box-shadow: 0 10px 30px rgba(79,70,229,.3);
+    transition: .35s;
+}
+
+button:hover {
+    background-position: right center;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(99,102,241,.45);
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 27px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.09);
+    color: #64748b;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+/* Responsive */
+
+@media(max-width:600px) {
+    body {
+        padding: 15px 12px;
+    }
+
+    .container {
+        padding: 25px 19px;
+    }
+
+    .homework-info {
+        padding: 18px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-line"></div>
+
+    <div class="tag">STUDENT PORTAL • ASSIGNMENT MODULE</div>
+
+    <h1>📝 Submit Homework</h1>
+
+    <p class="subtitle">
+        Complete your assignment and submit your answer
+        before the deadline.
+    </p>
+
+    <!-- Homework Details -->
+
+    <div class="homework-info">
+
+        <div class="info-label">ASSIGNMENT DETAILS</div>
+
+        <h3>{{ homework.title }}</h3>
+
+        <p>{{ homework.description|default:"No description provided." }}</p>
+
+        <div class="info-divider"></div>
+
+        <div class="info-meta">
+
+            <div class="info-chip">
+                📚 {{ homework.subject.name }}
+            </div>
+
+            <div class="info-chip">
+                📅 Due: {{ homework.due_date|date:"d M Y" }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Messages -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                ✓ &nbsp; {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Submission Form -->
+
+    <div class="form-title">
+        Your Submission
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="error">
+            {{ form.non_field_errors }}
+        </div>
+
+        <div class="form-group">
+
+            <label for="{{ form.submission_text.id_for_label }}">
+                ✍️ Write Your Answer
+            </label>
+
+            {{ form.submission_text }}
+
+            <div class="error">
+                {{ form.submission_text.errors }}
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="{{ form.attachment.id_for_label }}">
+                📎 Upload Answer File
+            </label>
+
+            {{ form.attachment }}
+
+            <div class="error">
+                {{ form.attachment.errors }}
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Submit Assignment &nbsp; →
+        </button>
+
+    </form>
+
+    <div class="footer">
+        POWERED BY SCHOOL ERP MANAGEMENT SYSTEM
+    </div>
+
+</div>
+
+</body>
+</html>

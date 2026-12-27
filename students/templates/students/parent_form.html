@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Registration | SchoolERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: #080d1c;
+            color: #fff;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float 8s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #6546ff;
+            top: -100px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #087cf5;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(70px, 50px) scale(1.2); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            padding: 40px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+            animation: appear 0.8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .brand {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .brand span {
+            color: #a78bfa;
+        }
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: 25px auto 18px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            background: linear-gradient(135deg, #6558ff, #a855f7);
+            box-shadow: 0 10px 35px rgba(128, 80, 255, 0.35);
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            50% {
+                box-shadow: 0 10px 45px rgba(168, 85, 247, 0.7);
+                transform: translateY(-5px);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ca3b8;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .errorlist {
+            color: #ff7777;
+            font-size: 12px;
+            margin: 7px 0 0 5px;
+            list-style: none;
+        }
+
+        .form-errors {
+            color: #ff8585;
+            background: rgba(255, 70, 70, 0.1);
+            border: 1px solid rgba(255, 70, 70, 0.3);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        form p {
+            margin-bottom: 22px;
+            animation: slideUp 0.6s ease both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        label {
+            display: block;
+            color: #d6d9e8;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 11px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        select option {
+            background: #151b30;
+            color: #fff;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #9575ff;
+            box-shadow: 0 0 0 3px rgba(149, 117, 255, 0.15);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #777f98;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .save-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(135deg, #6558ff, #a855f7);
+            box-shadow: 0 8px 25px rgba(101, 88, 255, 0.3);
+            transition: 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(168, 85, 247, 0.5);
+        }
+
+        .save-btn:active {
+            transform: scale(0.98);
+        }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            color: #b9a7ff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #fff;
+            transform: translateX(-4px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #69728b;
+            font-size: 11px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 25px 18px;
+            }
+
+            h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="brand">School<span>ERP</span></div>
+
+        <div class="icon">👨‍👩‍👧</div>
+
+        <h2>Parent Registration</h2>
+
+        <p class="subtitle">
+            Register a parent and manage their school information.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <p>
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </p>
+            {% endfor %}
+
+            <button type="submit" class="save-btn">
+                ✨ Save Parent Details
+            </button>
+        </form>
+
+        <a href="{% url 'parent_list' %}" class="back-link">
+            ← Back to Parent List
+        </a>
+
+        <footer>
+            © 2026 School ERP | Intelligent Academic Management System
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cancel Timetable | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #080d1c;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: .35;
+            z-index: -1;
+            animation: float 8s infinite alternate ease-in-out;
+        }
+
+        body::before {
+            background: #5145ff;
+            top: -150px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #ef4444;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(70px, 60px);
+            }
+        }
+
+        /* Main Card */
+
+        .container {
+            width: 100%;
+            max-width: 570px;
+            padding: 40px;
+            text-align: center;
+            background: rgba(255,255,255,.055);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 25px;
+            box-shadow: 0 25px 80px rgba(0,0,0,.4);
+            animation: appear .8s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Warning Icon */
+
+        .warning-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 25px;
+            font-size: 42px;
+            background: rgba(239,68,68,.13);
+            border: 1px solid rgba(239,68,68,.3);
+            box-shadow: 0 0 35px rgba(239,68,68,.2);
+            animation: pulse 2.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(239,68,68,.15);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 40px rgba(239,68,68,.4);
+            }
+        }
+
+        /* Heading */
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .brand span {
+            color: #929aff;
+        }
+
+        h2 {
+            font-size: 25px;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        .description {
+            color: #a4aec7;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* Timetable Details */
+
+        .details-card {
+            padding: 20px;
+            text-align: left;
+            border-radius: 15px;
+            background: rgba(255,255,255,.055);
+            border: 1px solid rgba(255,255,255,.1);
+            margin-bottom: 25px;
+        }
+
+        .details-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 17px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            font-size: 13px;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #929bb5;
+        }
+
+        .detail-value {
+            color: white;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        /* Warning Message */
+
+        .warning-message {
+            padding: 13px;
+            border-radius: 11px;
+            background: rgba(239,68,68,.09);
+            border: 1px solid rgba(239,68,68,.2);
+            color: #fca5a5;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            gap: 13px;
+        }
+
+        button, .back-btn {
+            flex: 1;
+            padding: 15px 12px;
+            border-radius: 11px;
+            border: none;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .confirm-btn {
+            color: white;
+            background: linear-gradient(120deg, #dc2626, #f43f5e);
+            box-shadow: 0 8px 25px rgba(220,38,38,.25);
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(220,38,38,.5);
+        }
+
+        .back-btn {
+            color: #d1d5e8;
+            background: rgba(255,255,255,.08);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,.17);
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 28px;
+            color: #727e9c;
+            font-size: 11px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 500px) {
+
+            .container {
+                padding: 27px 20px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Warning Icon -->
+
+    <div class="warning-icon">
+        ⚠️
+    </div>
+
+
+    <!-- Header -->
+
+    <div class="brand">
+        School<span>ERP</span>
+    </div>
+
+    <h2>Cancel Timetable</h2>
+
+    <p class="description">
+        Are you sure you want to cancel this timetable entry?
+        Please review the details before confirming.
+    </p>
+
+
+    <!-- Timetable Details -->
+
+    <div class="details-card">
+
+        <div class="details-title">
+            📅 TIMETABLE INFORMATION
+        </div>
+
+        <div class="detail-row">
+
+            <span class="detail-label">Day</span>
+
+            <span class="detail-value">
+                {{ timetable.get_day_display }}
+            </span>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span class="detail-label">Period</span>
+
+            <span class="detail-value">
+                {{ timetable.period_number }}
+            </span>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span class="detail-label">Room Number</span>
+
+            <span class="detail-value">
+                {{ timetable.room_number|default:"Not assigned" }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Warning -->
+
+    <div class="warning-message">
+        ⚠️ This action will cancel the selected timetable entry.
+        Please confirm only if you want to proceed.
+    </div>
+
+
+    <!-- Buttons -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="button-group">
+
+            <button type="submit" class="confirm-btn">
+                ✕ Confirm Cancellation
+            </button>
+
+            <a href="{% url 'timetable_list' %}" class="back-btn">
+                ← Go Back
+            </a>
+
+        </div>
+
+    </form>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+        © 2026 School ERP | Academic Management System
+    </div>
+
+</div>
+
+</body>
+</html>

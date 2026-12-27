@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Academic Year Management | School ERP</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            background: #07152b;
+            overflow-x: hidden;
+            padding: 35px 6%;
+        }
+
+        /* Animated Background */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #087cff;
+            filter: blur(180px);
+            opacity: 0.18;
+            top: -150px;
+            left: -150px;
+            z-index: -1;
+            animation: glowMove 9s infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #00d4ff;
+            filter: blur(180px);
+            opacity: 0.13;
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+            animation: glowMove 12s infinite alternate-reverse;
+        }
+
+        @keyframes glowMove {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(100px, 80px);
+            }
+        }
+
+        /* Floating Icons */
+
+        .floating-icon {
+            position: fixed;
+            color: rgba(0, 183, 255, 0.12);
+            font-size: 55px;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 7s ease-in-out infinite;
+        }
+
+        .icon-one {
+            top: 15%;
+            right: 10%;
+        }
+
+        .icon-two {
+            bottom: 15%;
+            left: 5%;
+            font-size: 70px;
+            animation-delay: 2s;
+        }
+
+        .icon-three {
+            top: 65%;
+            right: 5%;
+            font-size: 40px;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(10deg);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+            animation: fadeUp 0.9s ease forwards;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navbar */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            backdrop-filter: blur(20px);
+            margin-bottom: 45px;
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #168cff, #00d4ff);
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(0, 150, 255, 0.35);
+        }
+
+        .navbar-tag {
+            color: #9db4d1;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Page Heading */
+
+        .heading-section {
+            margin-bottom: 30px;
+        }
+
+        .heading-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #00d4ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 13px;
+        }
+
+        .heading-section h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(30px, 5vw, 43px);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .heading-section h1 span {
+            background: linear-gradient(90deg, #168cff, #00e0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .heading-section p {
+            color: #91a9c7;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Messages */
+
+        .messages {
+            margin-bottom: 22px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            color: #a8f5d0;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            animation: fadeUp 0.5s ease;
+            font-size: 13px;
+        }
+
+        /* Create Button */
+
+        .create-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            padding: 14px 23px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #167bff, #00d4ff);
+            box-shadow: 0 7px 25px rgba(0, 150, 255, 0.25);
+            position: relative;
+            overflow: hidden;
+            transition: 0.35s ease;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 180, 255, 0.45);
+        }
+
+        .create-btn i {
+            transition: 0.3s ease;
+        }
+
+        .create-btn:hover i {
+            transform: rotate(90deg);
+        }
+
+        .create-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            height: 100%;
+            width: 60%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.6s;
+        }
+
+        .create-btn:hover::before {
+            left: 150%;
+        }
+
+        /* Table Card */
+
+        .table-card {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 25px;
+            backdrop-filter: blur(22px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeUp 1s ease;
+        }
+
+        .table-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 23px;
+            gap: 15px;
+        }
+
+        .table-heading h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+        }
+
+        .table-heading p {
+            color: #91a9c7;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .table-heading i {
+            color: #00d4ff;
+            font-size: 24px;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: rgba(0, 140, 255, 0.12);
+        }
+
+        th {
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 11px;
+            color: #7fcaff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 19px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            font-size: 13px;
+            color: #d3e2f5;
+        }
+
+        tbody tr {
+            transition: 0.3s ease;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        tbody tr:hover {
+            background: rgba(0, 153, 255, 0.09);
+            transform: scale(1.005);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Academic Year Name */
+
+        .year-name {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .year-icon {
+            width: 37px;
+            height: 37px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 153, 255, 0.13);
+            color: #00c8ff;
+            border-radius: 10px;
+        }
+
+        /* Status */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-current {
+            color: #5fffc0;
+            background: rgba(16, 185, 129, 0.13);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .status-previous {
+            color: #a9bed7;
+            background: rgba(148, 163, 184, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: currentColor;
+            border-radius: 50%;
+            box-shadow: 0 0 9px currentColor;
+        }
+
+        /* Edit Button */
+
+        .edit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 15px;
+            text-decoration: none;
+            color: #64caff;
+            background: rgba(0, 153, 255, 0.12);
+            border: 1px solid rgba(0, 153, 255, 0.25);
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .edit-btn:hover {
+            color: white;
+            background: linear-gradient(135deg, #167bff, #00cfff);
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 153, 255, 0.3);
+        }
+
+        /* Empty State */
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #168cff;
+            margin-bottom: 18px;
+            opacity: 0.8;
+        }
+
+        .empty-state h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: #91a9c7;
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #66809e;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+
+            body {
+                padding: 20px 4%;
+            }
+
+            .navbar {
+                padding: 14px;
+                margin-bottom: 35px;
+            }
+
+            .brand {
+                font-size: 17px;
+            }
+
+            .navbar-tag {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .table-card {
+                padding: 17px 12px;
+            }
+
+            .heading-section h1 {
+                font-size: 30px;
+            }
+
+            .create-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Floating Background Icons -->
+
+    <i class="fa-solid fa-graduation-cap floating-icon icon-one"></i>
+    <i class="fa-solid fa-book-open floating-icon icon-two"></i>
+    <i class="fa-solid fa-school floating-icon icon-three"></i>
+
+
+    <div class="container">
+
+        <!-- Navbar -->
+
+        <nav class="navbar">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-school"></i>
+                </div>
+
+                <span>School ERP</span>
+
+            </div>
+
+            <div class="navbar-tag">
+                Academic Administration
+            </div>
+
+        </nav>
+
+
+        <!-- Page Heading -->
+
+        <section class="heading-section">
+
+            <div class="heading-label">
+                <i class="fa-solid fa-calendar-days"></i>
+                Academic Management
+            </div>
+
+            <h1>
+                Academic <span>Years</span>
+            </h1>
+
+            <p>
+                Manage school academic sessions, yearly schedules and current academic periods.
+            </p>
+
+        </section>
+
+
+        <!-- Django Messages -->
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for message in messages %}
+
+                    <div class="message">
+                        <i class="fa-solid fa-circle-check"></i>
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Create Academic Year Button -->
+
+        <a href="{% url 'academic_year_create' %}" class="create-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Create Academic Year
+
+        </a>
+
+
+        <!-- Academic Years Table -->
+
+        <div class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+                    <h3>Academic Session Records</h3>
+
+                    <p>
+                        View and manage all registered academic years.
+                    </p>
+                </div>
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Academic Year</th>
+
+                            <th>Start Date</th>
+
+                            <th>End Date</th>
+
+                            <th>Current Session</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for year in academic_years %}
+
+                            <tr>
+
+                                <!-- Academic Year -->
+
+                                <td>
+
+                                    <div class="year-name">
+
+                                        <div class="year-icon">
+                                            <i class="fa-solid fa-calendar"></i>
+                                        </div>
+
+                                        {{ year.name }}
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- Start Date -->
+
+                                <td>
+                                    <i class="fa-regular fa-calendar" style="color:#168cff; margin-right:7px;"></i>
+                                    {{ year.start_date }}
+                                </td>
+
+
+                                <!-- End Date -->
+
+                                <td>
+                                    <i class="fa-regular fa-calendar-check" style="color:#00d4ff; margin-right:7px;"></i>
+                                    {{ year.end_date }}
+                                </td>
+
+
+                                <!-- Current Session -->
+
+                                <td>
+
+                                    {% if year.is_current %}
+
+                                        <span class="status status-current">
+                                            <span class="status-dot"></span>
+                                            Current
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="status status-previous">
+                                            <span class="status-dot"></span>
+                                            Previous
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- Edit Action -->
+
+                                <td>
+
+                                    <a href="{% url 'academic_year_edit' year.pk %}" class="edit-btn">
+
+                                        <i class="fa-solid fa-pen-to-square"></i>
+
+                                        Edit
+
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+
+                                <td colspan="5">
+
+                                    <div class="empty-state">
+
+                                        <i class="fa-solid fa-calendar-xmark"></i>
+
+                                        <h3>No Academic Years Available</h3>
+
+                                        <p>
+                                            Create your first academic year to get started.
+                                        </p>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- Footer -->
+
+        <div class="footer">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            SCHOOL ERP MANAGEMENT SYSTEM
+
+        </div>
+
+    </div>
+
+</body>
+</html>

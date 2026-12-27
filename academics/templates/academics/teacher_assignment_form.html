@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assign Teacher Subject | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #080d24, #101b42, #172554);
+            color: white;
+        }
+
+        /* Animated Background */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .orb.one {
+            width: 350px;
+            height: 350px;
+            background: #2563eb55;
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb.two {
+            width: 300px;
+            height: 300px;
+            background: #9333ea55;
+            bottom: -80px;
+            right: -70px;
+            animation-delay: 2s;
+        }
+
+        .orb.three {
+            width: 180px;
+            height: 180px;
+            background: #06b6d455;
+            top: 50%;
+            left: 75%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-40px) scale(1.1);
+            }
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            animation: appear 0.9s ease forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(45px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header .icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #2563eb, #9333ea);
+            box-shadow: 0 10px 35px #2563eb66;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 10px 35px #2563eb66;
+            }
+            50% {
+                box-shadow: 0 10px 50px #9333eaaa;
+            }
+        }
+
+        .header h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #a5b4fc;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* Form Card */
+
+        .form-card {
+            padding: 40px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+            transition: 0.4s;
+        }
+
+        .form-card:hover {
+            border-color: #818cf8;
+            box-shadow: 0 25px 80px rgba(79, 70, 229, 0.2);
+        }
+
+        .form-title {
+            margin-bottom: 30px;
+        }
+
+        .form-title h2 {
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .form-title p {
+            color: #a5b4fc;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        /* Form Fields */
+
+        .form-group {
+            margin-bottom: 24px;
+            animation: slideUp 0.7s ease both;
+        }
+
+        .form-group:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .form-group:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .form-group:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .form-group:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #e0e7ff;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 15px 17px;
+            outline: none;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.85);
+            color: white;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-group select option {
+            background: #172554;
+            color: white;
+        }
+
+        .errorlist {
+            list-style: none;
+            color: #fca5a5;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .non-field-errors {
+            color: #fecaca;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            flex: 1;
+            text-decoration: none;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .save-btn {
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #9333ea);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .save-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.5);
+        }
+
+        .cancel-btn {
+            color: #e0e7ff;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cancel-btn:hover {
+            background: rgba(255, 255, 255, 0.17);
+            transform: translateY(-4px);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #818cf8;
+            font-size: 11px;
+        }
+
+        @media(max-width: 600px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="orb three"></div>
+    </div>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="icon">🎓</div>
+
+            <h1>School Management System</h1>
+
+            <p>Smart School ERP • Teacher Management Portal</p>
+        </div>
+
+        <div class="form-card">
+
+            <div class="form-title">
+                <h2>Assign Subject to Teacher</h2>
+                <p>Connect teachers with their respective subjects and classes.</p>
+            </div>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="non-field-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label>👨‍🏫 Select Teacher</label>
+                    {{ form.teacher }}
+                    {{ form.teacher.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>📚 Select Class Subject</label>
+                    {{ form.class_subject }}
+                    {{ form.class_subject.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>🏫 Select Section</label>
+                    {{ form.section }}
+                    {{ form.section.errors }}
+                </div>
+
+                <div class="form-group">
+                    <label>📅 Select Academic Year</label>
+                    {{ form.academic_year }}
+                    {{ form.academic_year.errors }}
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="btn save-btn">
+                        ✨ Save Assignment
+                    </button>
+
+                    <a href="{% url 'teacher_assignment_list' %}"
+                       class="btn cancel-btn">
+                        ← Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="footer">
+            © 2026 School ERP System | Secure Administration Portal
+        </div>
+
+    </div>
+
+</body>
+</html>

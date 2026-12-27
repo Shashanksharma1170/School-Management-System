@@ -1,0 +1,645 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BPS | Fee Structures</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #6366f1;
+            --cyan: #22d3ee;
+            --bg: #070b18;
+            --card: rgba(20, 29, 54, 0.72);
+            --border: rgba(148, 163, 184, 0.15);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #4f46e5;
+            filter: blur(160px);
+            opacity: 0.19;
+            top: -180px;
+            left: -150px;
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 9s infinite alternate ease-in-out;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #0891b2;
+            filter: blur(160px);
+            opacity: 0.13;
+            bottom: -180px;
+            right: -100px;
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 11s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 70px); }
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 65px;
+            flex-wrap: wrap;
+            gap: 20px;
+            animation: slideDown .7s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #6366f1, #06b6d4);
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            font-weight: 800;
+            box-shadow: 0 0 30px #6366f155;
+        }
+
+        .brand h2 {
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
+
+        .dashboard-btn {
+            text-decoration: none;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 12px;
+            background: linear-gradient(120deg, #4f46e5, #0891b2);
+            font-size: 13px;
+            font-weight: 600;
+            transition: .3s;
+            box-shadow: 0 5px 25px #4f46e544;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 35px #6366f177;
+        }
+
+        /* Heading */
+
+        .heading {
+            margin-bottom: 35px;
+            animation: fadeUp .8s ease;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border: 1px solid #6366f144;
+            background: #6366f115;
+            color: #a5b4fc;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: #22d3ee;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22d3ee;
+        }
+
+        .heading h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+
+        .heading h1 span {
+            background: linear-gradient(90deg, #818cf8, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Main Card */
+
+        .main-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 28px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 80px #00000030;
+            animation: fadeUp 1s ease;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .card-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .status {
+            color: #67e8f9;
+            background: #0891b222;
+            border: 1px solid #0891b244;
+            border-radius: 30px;
+            padding: 8px 13px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: #ffffff08;
+        }
+
+        th {
+            text-align: left;
+            padding: 18px 16px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 21px 16px;
+            font-size: 13px;
+            color: #cbd5e1;
+            border-bottom: 1px solid #ffffff0b;
+            transition: .3s;
+        }
+
+        tbody tr {
+            transition: .3s;
+            animation: fadeUp .5s ease backwards;
+        }
+
+        tbody tr:nth-child(1) { animation-delay: .1s; }
+        tbody tr:nth-child(2) { animation-delay: .2s; }
+        tbody tr:nth-child(3) { animation-delay: .3s; }
+        tbody tr:nth-child(4) { animation-delay: .4s; }
+
+        tbody tr:hover {
+            background: #6366f111;
+            transform: scale(1.005);
+        }
+
+        tbody tr:hover td {
+            color: white;
+        }
+
+        .fee-name {
+            color: white;
+            font-weight: 600;
+        }
+
+        .amount {
+            color: #4ade80;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .class-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #6366f122;
+            border: 1px solid #6366f133;
+            color: #a5b4fc;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .date {
+            color: #fbbf24;
+            font-weight: 500;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 55px 20px;
+            color: var(--muted);
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        /* Footer */
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .footer p {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .back {
+            color: #a5b4fc;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .back:hover {
+            color: #22d3ee;
+            transform: translateX(-4px);
+        }
+
+        /* Animations */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .topbar {
+                margin-bottom: 45px;
+            }
+
+            .heading h1 {
+                letter-spacing: -1px;
+            }
+
+            .main-card {
+                padding: 17px;
+                border-radius: 16px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 25px;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        #4f46e5,
+        #6366f1,
+        #0891b2,
+        #4f46e5
+    );
+
+    background-size: 300% 300%;
+
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+
+    border: 1px solid #818cf899;
+    box-shadow: 0 5px 25px #6366f155;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: all .35s ease;
+    animation: gradientFlow 5s ease infinite,
+               buttonGlow 3s ease-in-out infinite;
+}
+
+/* Shine Effect */
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff55,
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: .7s;
+}
+
+.btn:hover::before {
+    left: 150%;
+}
+
+/* Hover Animation */
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 35px #6366f188;
+    border-color: #22d3ee;
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+/* Gradient Animation */
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glow Animation */
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 5px 20px #6366f144;
+    }
+    50% {
+        box-shadow: 0 5px 30px #6366f188;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .btn {
+        animation: none;
+        transition: none;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="logo">B</div>
+
+            <div>
+                <h2>BPS SCHOOL</h2>
+                <p>SMART SCHOOL MANAGEMENT</p>
+            </div>
+        </div>
+
+        
+<a href="{% url 'create_fee_structure' %}" class="btn">
+    + Create Fee Structure
+</a>
+
+        <a href="{% url 'dashboard' %}" class="dashboard-btn">
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <!-- Page Heading -->
+
+    <section class="heading">
+
+        <div class="tag">
+            <span class="dot"></span>
+            FEE MANAGEMENT SYSTEM
+        </div>
+
+        <h1>Fee <span>Structures.</span></h1>
+
+        <p class="subtitle">
+            Manage and monitor school fee structures with a smarter,
+            simpler and more organized experience.
+        </p>
+
+    </section>
+
+
+    <!-- Fee Table -->
+
+    <section class="main-card">
+
+        <div class="card-header">
+
+            <h3>All Fee Structures</h3>
+
+            <div class="status">
+                ● LIVE RECORDS
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Fee Name</th>
+                        <th>Academic Year</th>
+                        <th>Class</th>
+                        <th>Amount</th>
+                        <th>Due Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for fee in fee_structures %}
+
+                    <tr>
+
+                        <td class="fee-name">
+                            {{ fee.name }}
+                        </td>
+
+                        <td>
+                            {{ fee.academic_year }}
+                        </td>
+
+                        <td>
+                            <span class="class-badge">
+                                {{ fee.school_class }}
+                            </span>
+                        </td>
+
+                        <td class="amount">
+                            ₹{{ fee.amount }}
+                        </td>
+
+                        <td class="date">
+                            {{ fee.due_date|date:"d M Y" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5" class="empty">
+
+                            <div class="empty-icon">📂</div>
+
+                            <h3>No Fee Structures Found</h3>
+
+                            <p style="margin-top:10px;">
+                                Fee records will appear here once added.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <p>© 2026 BPS School ERP. All Rights Reserved.</p>
+
+
+        <a href="{% url 'dashboard' %}" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
