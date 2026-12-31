@@ -1,12 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fee Collection Report | School ERP</title>
+    <title>Fee Collection Report | BPS School</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
         * {
@@ -20,11 +21,10 @@
             min-height: 100vh;
             background: #080d1b;
             color: #fff;
-            padding: 45px 6%;
+            padding: 40px 5%;
             overflow-x: hidden;
         }
 
-        /* Background Effects */
         body::before,
         body::after {
             content: "";
@@ -56,27 +56,54 @@
             to { transform: translate(80px, 60px); }
         }
 
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
         .container {
-            max-width: 1150px;
+            max-width: 1350px;
             margin: auto;
         }
 
-        /* Header */
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 20px;
-            margin-bottom: 45px;
+            margin-bottom: 35px;
             animation: slideDown 0.8s ease;
         }
 
         .header h1 {
-            font-size: 32px;
+            font-size: clamp(25px, 4vw, 34px);
             font-weight: 800;
             letter-spacing: -1px;
-            background: linear-gradient(90deg, #fff, #a5b4fc);
+            background: linear-gradient(90deg, #fff, #a5b4fc, #22d3ee);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -97,7 +124,6 @@
             font-weight: 700;
         }
 
-        /* Section Title */
         .section-title {
             font-size: 17px;
             font-weight: 700;
@@ -105,12 +131,11 @@
             color: #e2e8f0;
         }
 
-        /* Cards Grid */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
-            margin-bottom: 45px;
+            margin-bottom: 40px;
         }
 
         .card {
@@ -143,7 +168,7 @@
         }
 
         .card:hover {
-            transform: translateY(-9px);
+            transform: translateY(-8px);
             border-color: var(--accent);
             box-shadow: 0 15px 40px rgba(0,0,0,0.3);
         }
@@ -172,11 +197,11 @@
             color: #94a3b8;
             font-size: 13px;
             font-weight: 600;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .card-value {
-            font-size: 30px;
+            font-size: clamp(24px, 3vw, 31px);
             font-weight: 800;
             letter-spacing: -1px;
             color: var(--accent);
@@ -194,14 +219,14 @@
             justify-content: center;
             background: rgba(255,255,255,0.08);
             font-size: 21px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
-        /* Student Status */
         .status-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 22px;
+            margin-bottom: 40px;
         }
 
         .status-card {
@@ -218,9 +243,6 @@
             background: rgba(255,255,255,0.08);
         }
 
-        .status-card:nth-child(2) { animation-delay: 0.15s; }
-        .status-card:nth-child(3) { animation-delay: 0.3s; }
-
         .status-label {
             font-size: 13px;
             color: #94a3b8;
@@ -236,11 +258,118 @@
         .partial { color: #fbbf24; }
         .unpaid { color: #fb7185; }
 
-        /* Back Button */
+        .chart-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .chart-container {
+            min-width: 0;
+            padding: 25px;
+            background: rgba(23, 32, 51, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 18px;
+            color: white;
+            transition: 0.3s ease;
+            animation: fadeUp 0.9s ease both;
+        }
+
+        .chart-container:hover {
+            border-color: rgba(99,102,241,0.4);
+            transform: translateY(-3px);
+        }
+
+        .chart-container h2 {
+            margin-bottom: 22px;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 320px;
+        }
+
+        .chart-full {
+            grid-column: 1 / -1;
+        }
+
+        .data-table-box {
+            width: 100%;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(23, 32, 51, 0.85);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 18px;
+            color: white;
+            overflow-x: auto;
+            animation: fadeUp 1s ease both;
+        }
+
+        .data-table-box h2 {
+            margin-bottom: 22px;
+            font-size: 17px;
+            color: #e2e8f0;
+        }
+
+        .data-table-box table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        .data-table-box th,
+        .data-table-box td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .data-table-box th {
+            color: #38bdf8;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            background: rgba(56,189,248,0.05);
+        }
+
+        .data-table-box td {
+            color: #cbd5e1;
+        }
+
+        .data-table-box tbody tr {
+            transition: 0.25s ease;
+        }
+
+        .data-table-box tbody tr:hover {
+            background: rgba(255,255,255,0.045);
+        }
+
+        .amount {
+            color: #34d399 !important;
+            font-weight: 700;
+        }
+
+        .pending-amount {
+            color: #fb7185 !important;
+            font-weight: 700;
+        }
+
+        .empty-row {
+            text-align: center !important;
+            padding: 30px !important;
+            color: #94a3b8 !important;
+        }
+
         .footer {
-            margin-top: 45px;
+            margin: 35px 0 15px;
             display: flex;
-            justify-content: flex-start;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
         .back-btn {
@@ -261,9 +390,8 @@
         }
 
         .back-btn:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             box-shadow: 0 12px 28px rgba(139,92,246,0.4);
-            color: white;
         }
 
         .back-btn span {
@@ -275,49 +403,31 @@
             transform: translateX(-5px);
         }
 
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        .copyright {
+            text-align: center;
+            color: #64748b;
+            font-size: 11px;
+            margin-top: 35px;
         }
 
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(35px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-25px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive */
-        @media(max-width: 850px) {
+        @media(max-width: 900px) {
             .cards-grid,
             .status-grid {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-full {
+                grid-column: auto;
             }
         }
 
         @media(max-width: 550px) {
             body {
-                padding: 30px 5%;
-            }
-
-            .header h1 {
-                font-size: 25px;
+                padding: 25px 4%;
             }
 
             .cards-grid,
@@ -328,156 +438,344 @@
             .card-value {
                 font-size: 27px;
             }
+
+            .chart-container,
+            .data-table-box {
+                padding: 16px;
+            }
+
+            .chart-wrapper {
+                height: 270px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
         }
 
-
-
-    .transaction-table {
-        width: 90%;
-        max-width: 1100px;
-        margin: 30px auto;
-        padding: 25px;
-        background: #172033;
-        border: 1px solid #334155;
-        border-radius: 18px;
-        color: white;
-        overflow-x: auto;
-    }
-
-    .transaction-table h2 {
-        margin-bottom: 20px;
-    }
-
-    .transaction-table table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 650px;
-    }
-
-    .transaction-table th,
-    .transaction-table td {
-        padding: 14px;
-        text-align: left;
-        border-bottom: 1px solid #334155;
-        font-size: 14px;
-    }
-
-    .transaction-table th {
-        color: #38bdf8;
-    }
-
-    .transaction-table td {
-        color: #cbd5e1;
-    }
-
-    .transaction-table tr:hover {
-        background: rgba(255,255,255,0.04);
-    }
-
-    .amount {
-        color: #34d399 !important;
-        font-weight: bold;
-    }
-
-
-
-  .defaulter-table {
-        width: 90%;
-        max-width: 1100px;
-        margin: 30px auto;
-        padding: 25px;
-        background: #172033;
-        border: 1px solid #334155;
-        border-radius: 18px;
-        color: white;
-        overflow-x: auto;
-    }
-
-    .defaulter-table h2 {
-        margin-bottom: 20px;
-    }
-
-    .defaulter-table table {
-        width: 100%;
-        min-width: 650px;
-        border-collapse: collapse;
-    }
-
-    .defaulter-table th,
-    .defaulter-table td {
-        padding: 14px;
-        text-align: left;
-        border-bottom: 1px solid #334155;
-        font-size: 14px;
-    }
-
-    .defaulter-table th {
-        color: #38bdf8;
-    }
-
-    .defaulter-table td {
-        color: #cbd5e1;
-    }
-
-    .pending-amount {
-        color: #fb7185 !important;
-        font-weight: bold;
-    }
-
-    .defaulter-table tr:hover {
-        background: rgba(255,255,255,0.04);
-    }
-
-
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 </head>
 
 <body>
 
-{% comment %} CHART.JS {% endcomment %}
+<div class="container">
 
-<style>
-    .chart-container {
-        width: 90%;
-        max-width: 1000px;
-        margin: 30px auto;
-        padding: 25px;
-        background: #172033;
-        border: 1px solid #334155;
-        border-radius: 18px;
-        color: white;
-    }
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h1>Fee Collection Report</h1>
+            <p>Monitor school fee collection and payment performance.</p>
+        </div>
 
-    .chart-container h2 {
-        margin-bottom: 20px;
-        color: #e2e8f0;
-        font-family: Arial, sans-serif;
-    }
-
-    .chart-wrapper {
-        position: relative;
-        height: 350px;
-    }
-</style>
-
-<div class="chart-container">
-    <h2>Monthly Fee Collection Trend</h2>
-
-    <div class="chart-wrapper">
-        <canvas id="monthlyChart"></canvas>
+        <div class="report-badge">
+            ✦ FINANCIAL OVERVIEW
+        </div>
     </div>
+
+    <!-- FINANCIAL SUMMARY -->
+    <h3 class="section-title">Financial Overview</h3>
+
+    <div class="cards-grid">
+
+        <div class="card total-card">
+            <div class="card-icon">💰</div>
+            <div class="card-label">Total Fees</div>
+            <div class="card-value">
+                ₹{{ total_fees|default:0|floatformat:2 }}
+            </div>
+        </div>
+
+        <div class="card collected-card">
+            <div class="card-icon">📈</div>
+            <div class="card-label">Total Collected</div>
+            <div class="card-value">
+                ₹{{ total_collected|default:0|floatformat:2 }}
+            </div>
+        </div>
+
+        <div class="card pending-card">
+            <div class="card-icon">⏳</div>
+            <div class="card-label">Total Pending</div>
+            <div class="card-value">
+                ₹{{ total_pending|default:0|floatformat:2 }}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- COLLECTION RATE -->
+    <div class="chart-container" style="margin-bottom:35px;">
+        <h2>Overall Collection Rate</h2>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:13px;">
+            <span style="color:#94a3b8;font-size:13px;">Fee Collection Progress</span>
+            <strong style="color:#34d399;font-size:20px;">
+                {{ collection_rate|default:0 }}%
+            </strong>
+        </div>
+
+        <div style="height:13px;background:#263248;border-radius:20px;overflow:hidden;">
+            <div style="
+                width:{% if collection_rate > 100 %}100{% else %}{{ collection_rate|default:0 }}{% endif %}%;
+                height:100%;
+                background:linear-gradient(90deg,#6366f1,#10b981);
+                border-radius:20px;
+                transition:width 1s ease;
+            "></div>
+        </div>
+    </div>
+
+    <!-- STUDENT PAYMENT STATUS -->
+    <h3 class="section-title">Student Fee Status</h3>
+
+    <div class="status-grid">
+
+        <div class="status-card">
+            <div class="card-icon">✅</div>
+            <div class="status-label">Paid Fee Records</div>
+            <div class="status-value paid">{{ paid_count|default:0 }}</div>
+        </div>
+
+        <div class="status-card">
+            <div class="card-icon">🟡</div>
+            <div class="status-label">Partial Fee Records</div>
+            <div class="status-value partial">{{ partial_count|default:0 }}</div>
+        </div>
+
+        <div class="status-card">
+            <div class="card-icon">❌</div>
+            <div class="status-label">Pending Fee Records</div>
+            <div class="status-value unpaid">{{ pending_count|default:0 }}</div>
+        </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <h3 class="section-title">Financial Analytics</h3>
+
+    <div class="chart-grid">
+
+        <div class="chart-container chart-full">
+            <h2>Monthly Fee Collection Trend</h2>
+            <div class="chart-wrapper">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Collected vs Pending Fees</h2>
+            <div class="chart-wrapper">
+                <canvas id="feeStatusChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Student Fee Status Distribution</h2>
+            <div class="chart-wrapper">
+                <canvas id="paymentStatusChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Class-wise Revenue Analysis</h2>
+            <div class="chart-wrapper">
+                <canvas id="classRevenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Payment Method Analysis</h2>
+            <div class="chart-wrapper">
+                <canvas id="paymentMethodChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div class="data-table-box">
+
+        <h2>Recent Fee Transactions</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Admission No.</th>
+                    <th>Fee</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Payment Date</th>
+                    <th>Transaction ID</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for payment in recent_transactions %}
+
+                <tr>
+                    <td>
+                        {{ payment.student_fee.enrollment.student.first_name }}
+                        {{ payment.student_fee.enrollment.student.last_name }}
+                    </td>
+
+                    <td>
+                        {{ payment.student_fee.enrollment.student.admission_number }}
+                    </td>
+
+                    <td>
+                        {{ payment.student_fee.fee_structure.name }}
+                    </td>
+
+                    <td class="amount">
+                        ₹{{ payment.amount|floatformat:2 }}
+                    </td>
+
+                    <td>
+                        {{ payment.get_payment_method_display }}
+                    </td>
+
+                    <td>
+                        {{ payment.payment_date|date:"d M Y" }}
+                    </td>
+
+                    <td>
+                        {{ payment.transaction_id|default:"—" }}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty-row">
+                        No transactions found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- TOP DEFAULTERS -->
+    <div class="data-table-box">
+
+        <h2>Top 10 Fee Defaulters</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Admission No.</th>
+                    <th>Class</th>
+                    <th>Fee Name</th>
+                    <th>Total Fee</th>
+                    <th>Paid</th>
+                    <th>Pending</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for fee in top_defaulters %}
+
+                <tr>
+                    <td>
+                        {{ fee.enrollment.student.first_name }}
+                        {{ fee.enrollment.student.last_name }}
+                    </td>
+
+                    <td>
+                        {{ fee.enrollment.student.admission_number }}
+                    </td>
+
+                    <td>
+                        {{ fee.enrollment.section.school_class.name }}
+                        - {{ fee.enrollment.section.name }}
+                    </td>
+
+                    <td>
+                        {{ fee.fee_structure.name }}
+                    </td>
+
+                    <td>
+                        ₹{{ fee.total_fee_amount|floatformat:2 }}
+                    </td>
+
+                    <td class="amount">
+                        ₹{{ fee.paid_total|floatformat:2 }}
+                    </td>
+
+                    <td class="pending-amount">
+                        ₹{{ fee.balance_total|floatformat:2 }}
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty-row">
+                        No pending fee records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <a href="{% url 'student_fee_list' %}" class="back-btn">
+            <span>←</span> Back to Student Fees
+        </a>
+    </div>
+
+    <div class="copyright">
+        © 2026 BPS School ERP. All Rights Reserved.
+    </div>
+
 </div>
 
+<!-- CHART.JS SCRIPTS -->
 <script>
+
+    // Chart data from Django views
     const monthlyLabels = {{ monthly_labels|safe }};
     const monthlyCollections = {{ monthly_collections|safe }};
 
-    const ctx = document.getElementById('monthlyChart');
+    const classLabels = {{ class_labels|safe }};
+    const classCollected = {{ class_collected|safe }};
+    const classPending = {{ class_pending|safe }};
 
-    new Chart(ctx, {
+    const methodLabels = {{ method_labels|safe }};
+    const methodAmounts = {{ method_amounts|safe }};
+
+    const totalCollected = Number("{{ total_collected|default:0 }}");
+    const totalPending = Number("{{ total_pending|default:0 }}");
+
+    const paidCount = Number("{{ paid_count|default:0 }}");
+    const partialCount = Number("{{ partial_count|default:0 }}");
+    const pendingCount = Number("{{ pending_count|default:0 }}");
+
+    // Common chart defaults
+    Chart.defaults.color = '#cbd5e1';
+    Chart.defaults.font.family = 'Inter';
+
+    // 1. Monthly Collection Chart
+    new Chart(document.getElementById('monthlyChart'), {
         type: 'line',
 
         data: {
@@ -485,16 +783,12 @@
 
             datasets: [{
                 label: 'Fee Collection (₹)',
-
                 data: monthlyCollections,
-
                 borderColor: '#38bdf8',
-                backgroundColor: 'rgba(56, 189, 248, 0.15)',
-
+                backgroundColor: 'rgba(56,189,248,0.15)',
                 borderWidth: 3,
                 fill: true,
                 tension: 0.4,
-
                 pointBackgroundColor: '#818cf8',
                 pointRadius: 5
             }]
@@ -506,48 +800,26 @@
 
             plugins: {
                 legend: {
-                    labels: {
-                        color: '#ffffff'
-                    }
+                    labels: { color: '#ffffff' }
                 }
             },
 
             scales: {
                 x: {
-                    ticks: {
-                        color: '#cbd5e1'
-                    },
-                    grid: {
-                        color: 'rgba(255,255,255,0.05)'
-                    }
+                    ticks: { color: '#cbd5e1' },
+                    grid: { color: 'rgba(255,255,255,0.05)' }
                 },
 
                 y: {
                     beginAtZero: true,
-                    ticks: {
-                        color: '#cbd5e1'
-                    },
-                    grid: {
-                        color: 'rgba(255,255,255,0.08)'
-                    }
+                    ticks: { color: '#cbd5e1' },
+                    grid: { color: 'rgba(255,255,255,0.08)' }
                 }
             }
         }
     });
-</script>
 
-
-{% comment %} Second CHART {% endcomment %}
-
-
-<div class="chart-container">
-    <h2>Collected vs Pending Fees</h2>
-    <div class="chart-wrapper">
-        <canvas id="feeStatusChart"></canvas>
-    </div>
-</div>
-
-<script>
+    // 2. Collected vs Pending
     new Chart(document.getElementById('feeStatusChart'), {
         type: 'bar',
 
@@ -556,13 +828,10 @@
 
             datasets: [{
                 label: 'Amount (₹)',
-                data: [
-                    {{ total_collected }},
-                    {{ total_pending }}
-                ],
+                data: [totalCollected, totalPending],
                 backgroundColor: ['#10b981', '#f43f5e'],
                 borderRadius: 8,
-                barThickness: 65
+                barThickness: 55
             }]
         },
 
@@ -581,6 +850,7 @@
                     ticks: { color: '#ffffff' },
                     grid: { display: false }
                 },
+
                 y: {
                     beginAtZero: true,
                     ticks: { color: '#ffffff' },
@@ -589,19 +859,8 @@
             }
         }
     });
-</script>
 
-{% comment %} THIRD CHART {% endcomment %}
-
-
-<div class="chart-container">
-    <h2>Student Payment Status</h2>
-    <div class="chart-wrapper">
-        <canvas id="paymentStatusChart"></canvas>
-    </div>
-</div>
-
-<script>
+    // 3. Student Fee Status
     new Chart(document.getElementById('paymentStatusChart'), {
         type: 'doughnut',
 
@@ -609,11 +868,7 @@
             labels: ['Paid', 'Partial', 'Pending'],
 
             datasets: [{
-                data: [
-                    {{ paid_count }},
-                    {{ partial_count }},
-                    {{ pending_count }}
-                ],
+                data: [paidCount, partialCount, pendingCount],
 
                 backgroundColor: [
                     '#10b981',
@@ -641,36 +896,24 @@
             }
         }
     });
-</script>
 
-
-{% comment %} Fourth Chart {% endcomment %}
-
-<div class="chart-container">
-    <h2>Class-wise Revenue Analysis</h2>
-
-    <div class="chart-wrapper">
-        <canvas id="classRevenueChart"></canvas>
-    </div>
-</div>
-
-<script>
+    // 4. Class-wise Revenue
     new Chart(document.getElementById('classRevenueChart'), {
         type: 'bar',
 
         data: {
-            labels: {{ class_labels|safe }},
+            labels: classLabels,
 
             datasets: [
                 {
                     label: 'Collected Fees',
-                    data: {{ class_collected|safe }},
+                    data: classCollected,
                     backgroundColor: '#10b981',
                     borderRadius: 6
                 },
                 {
                     label: 'Pending Fees',
-                    data: {{ class_pending|safe }},
+                    data: classPending,
                     backgroundColor: '#f43f5e',
                     borderRadius: 6
                 }
@@ -683,9 +926,7 @@
 
             plugins: {
                 legend: {
-                    labels: {
-                        color: '#ffffff'
-                    }
+                    labels: { color: '#ffffff' }
                 }
             },
 
@@ -694,39 +935,26 @@
                     ticks: { color: '#ffffff' },
                     grid: { display: false }
                 },
+
                 y: {
                     beginAtZero: true,
                     ticks: { color: '#ffffff' },
-                    grid: {
-                        color: 'rgba(255,255,255,0.08)'
-                    }
+                    grid: { color: 'rgba(255,255,255,0.08)' }
                 }
             }
         }
     });
-</script>
 
-
-{% comment %} FIFTH CHART {% endcomment %}
-
-<div class="chart-container">
-    <h2>Payment Method Analysis</h2>
-
-    <div class="chart-wrapper">
-        <canvas id="paymentMethodChart"></canvas>
-    </div>
-</div>
-
-<script>
+    // 5. Payment Method Analysis
     new Chart(document.getElementById('paymentMethodChart'), {
         type: 'doughnut',
 
         data: {
-            labels: {{ method_labels|safe }},
+            labels: methodLabels,
 
             datasets: [{
                 label: 'Collection Amount (₹)',
-                data: {{ method_amounts|safe }},
+                data: methodAmounts,
 
                 backgroundColor: [
                     '#6366f1',
@@ -757,196 +985,8 @@
             }
         }
     });
+
 </script>
-
-<div class="container">
-
-    <!-- Header -->
-    <div class="header">
-        <div>
-            <h1>Fee Collection Report</h1>
-            <p>Monitor school fee collection and payment performance.</p>
-        </div>
-
-        <div class="report-badge">
-            ✦ FINANCIAL OVERVIEW
-        </div>
-    </div>
-
-    <!-- Financial Summary -->
-    <h3 class="section-title">Financial Overview</h3>
-
-    <div class="cards-grid">
-
-        <div class="card total-card">
-            <div class="card-icon">💰</div>
-            <div class="card-label">Total Fees</div>
-            <div class="card-value">₹{{ total_fees|default:0 }}</div>
-        </div>
-
-        <div class="card collected-card">
-            <div class="card-icon">📈</div>
-            <div class="card-label">Total Collected</div>
-            <div class="card-value">₹{{ total_collected|default:0 }}</div>
-        </div>
-
-        <div class="card pending-card">
-            <div class="card-icon">⏳</div>
-            <div class="card-label">Total Pending</div>
-            <div class="card-value">₹{{ total_pending|default:0 }}</div>
-        </div>
-
-    </div>
-
-    <!-- Student Payment Status -->
-    <h3 class="section-title">Student Payment Status</h3>
-
-    <div class="status-grid">
-
-        <div class="status-card">
-            <div class="card-icon">✅</div>
-            <div class="status-label">Paid Students</div>
-            <div class="status-value paid">{{ paid_count|default:0 }}</div>
-        </div>
-
-        <div class="status-card">
-            <div class="card-icon">🟡</div>
-            <div class="status-label">Partial Payment</div>
-            <div class="status-value partial">{{ partial_count|default:0 }}</div>
-        </div>
-
-        <div class="status-card">
-            <div class="card-icon">❌</div>
-            <div class="status-label">Pending Students</div>
-            <div class="status-value unpaid">{{ pending_count|default:0 }}</div>
-        </div>
-
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-        <a href="{% url 'student_fee_list' %}" class="back-btn">
-            <span>←</span> Back to Student Fees
-        </a>
-    </div>
-
-</div>
-
-
-
-
-
-<div class="transaction-table">
-
-    <h2>Recent Fee Transactions</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Student</th>
-                <th>Fee</th>
-                <th>Amount</th>
-                <th>Payment Method</th>
-                <th>Payment Date</th>
-                <th>Transaction ID</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for payment in recent_transactions %}
-            <tr>
-                <td>
-                    {{ payment.student_fee.enrollment.student.first_name }}
-                    {{ payment.student_fee.enrollment.student.last_name }}
-                </td>
-
-                <td>
-                    {{ payment.student_fee.fee_structure.name }}
-                </td>
-
-                <td class="amount">
-                    ₹{{ payment.amount }}
-                </td>
-
-                <td>
-                    {{ payment.get_payment_method_display }}
-                </td>
-
-                <td>
-                    {{ payment.payment_date|date:"d M Y" }}
-                </td>
-
-                <td>
-                    {{ payment.transaction_id|default:"—" }}
-                </td>
-            </tr>
-
-            {% empty %}
-            <tr>
-                <td colspan="6">No transactions found.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-</div>
-
-
-
-<div class="defaulter-table">
-
-    <h2>Top 10 Fee Defaulters</h2>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Student Name</th>
-                <th>Admission No.</th>
-                <th>Class</th>
-                <th>Fee Name</th>
-                <th>Total Fee</th>
-                <th>Paid</th>
-                <th>Pending</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            {% for fee in top_defaulters %}
-            <tr>
-                <td>
-                    {{ fee.enrollment.student.first_name }}
-                    {{ fee.enrollment.student.last_name }}
-                </td>
-
-                <td>
-                    {{ fee.enrollment.student.admission_number }}
-                </td>
-
-                <td>
-                    {{ fee.enrollment.section.school_class.name }}
-                    - {{ fee.enrollment.section.name }}
-                </td>
-
-                <td>{{ fee.fee_structure.name }}</td>
-
-                <td>₹{{ fee.total_amount }}</td>
-
-                <td>₹{{ fee.paid_amount }}</td>
-
-                <td class="pending-amount">
-                    ₹{{ fee.balance_amount }}
-                </td>
-            </tr>
-
-            {% empty %}
-            <tr>
-                <td colspan="7">No pending fee records found.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
-
-</div>
 
 </body>
 </html>

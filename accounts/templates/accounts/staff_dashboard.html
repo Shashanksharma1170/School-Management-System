@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -24,9 +23,7 @@
     --white: #f8fafc;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     min-height: 100vh;
@@ -75,9 +72,9 @@ body {
     z-index: -3;
     background-image:
         linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+        linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
     background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, black, transparent);
+    mask-image: linear-gradient(to bottom,black,transparent);
 }
 
 .orb {
@@ -375,7 +372,7 @@ body {
     border-radius: 21px;
     backdrop-filter: blur(18px);
     transform-style: preserve-3d;
-    transition: transform .35s ease, border-color .35s, box-shadow .35s;
+    transition: transform .35s ease,border-color .35s,box-shadow .35s;
     opacity: 0;
     animation: cardReveal .8s ease forwards;
 }
@@ -406,9 +403,7 @@ body {
     pointer-events: none;
 }
 
-.card:hover::before {
-    opacity: 1;
-}
+.card:hover::before { opacity: 1; }
 
 .card:hover {
     transform: translateY(-10px) scale(1.025);
@@ -451,6 +446,26 @@ body {
     color: #94a3b8;
     font-size: 12px;
     line-height: 1.9;
+}
+
+/* CLICKABLE LINKS */
+
+.dashboard-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dashboard-link:focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 4px;
+}
+
+.card-action {
+    color: #60a5fa !important;
+    font-weight: 700;
+    margin-top: 15px;
 }
 
 /* INFORMATION */
@@ -501,9 +516,7 @@ body {
     letter-spacing: .5px;
 }
 
-.footer span {
-    color: #60a5fa;
-}
+.footer span { color: #60a5fa; }
 
 /* MOUSE GLOW */
 
@@ -558,7 +571,10 @@ body {
 
     .profile-info h2 { font-size: 18px; }
 
-    .grid { grid-template-columns: 1fr; gap: 15px; }
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
 
     .card { min-height: 180px; padding: 23px; }
 
@@ -569,7 +585,7 @@ body {
     #cursor-glow { display: none; }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* REDUCED MOTION */
 
 @media(prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -599,6 +615,8 @@ body {
 
 <div class="container">
 
+    <!-- NAVBAR -->
+
     <nav class="navbar">
 
         <div class="logo">
@@ -617,6 +635,7 @@ body {
 
     </nav>
 
+    <!-- WELCOME -->
 
     <section class="welcome">
 
@@ -632,6 +651,7 @@ body {
 
     </section>
 
+    <!-- PROFILE -->
 
     <section class="profile-card">
 
@@ -652,6 +672,7 @@ body {
 
     </section>
 
+    <!-- DASHBOARD HEADING -->
 
     <div class="section-heading">
 
@@ -661,10 +682,13 @@ body {
 
     </div>
 
+    <!-- DASHBOARD CARDS -->
 
     <section class="grid">
 
-        <div class="card">
+        <!-- SCHOOL NOTICES -->
+
+        <a href="{% url 'notice_list' %}" class="card dashboard-link">
 
             <div class="card-icon">📢</div>
 
@@ -675,80 +699,97 @@ body {
                 and notifications.
             </p>
 
-        </div>
+            <p class="card-action">View Notices →</p>
 
+        </a>
 
-        <div class="card">
+        <!-- DAILY SCHEDULE -->
+
+        <a href="{% url 'weekly_timetable' %}" class="card dashboard-link">
 
             <div class="card-icon">📅</div>
 
             <h3>Daily Schedule</h3>
 
             <p>
-                Keep track of your daily school activities
-                and responsibilities.
+                View the weekly school timetable and scheduled activities.
             </p>
 
-        </div>
+            <p class="card-action">View Schedule →</p>
 
+        </a>
 
-        <div class="card">
+        <!-- MY PROFILE -->
+
+        <a href="{% url 'staff_profile' %}" class="card dashboard-link">
 
             <div class="card-icon">👤</div>
 
             <h3>My Profile</h3>
 
             <p>
-                View your account information and staff
-                login details.
+                View your personal details, contact information
+                and staff account information.
             </p>
 
-        </div>
+            <p class="card-action">View Profile →</p>
 
+        </a>
 
-        <div class="card">
+        <!-- ATTENDANCE -->
+
+        <a href="{% url 'attendance_report' %}" class="card dashboard-link">
 
             <div class="card-icon">📋</div>
 
             <h3>Attendance</h3>
 
             <p>
-                Stay informed about your attendance
-                and work schedule.
+                Access the school's attendance report and
+                attendance-related information.
             </p>
 
-        </div>
+            <p class="card-action">View Attendance →</p>
 
+        </a>
 
-        <div class="card">
+        <!-- SCHOOL INFORMATION -->
+
+        <a href="{% url 'school_information' %}" class="card dashboard-link">
 
             <div class="card-icon">🏫</div>
 
             <h3>School Information</h3>
 
             <p>
-                Access general school information
-                and important updates.
+                View important school information and
+                administrative details.
             </p>
 
-        </div>
+            <p class="card-action">Explore School →</p>
 
+        </a>
 
-        <div class="card">
+        <!-- ACCOUNT SETTINGS -->
+
+        <a href="{% url 'account_settings' %}" class="card dashboard-link">
 
             <div class="card-icon">⚙️</div>
 
             <h3>Account Settings</h3>
 
             <p>
-                Contact your administrator for
-                account-related assistance.
+                Manage your account security and change
+                your account password.
             </p>
 
-        </div>
+            <p class="card-action">Manage Settings →</p>
+
+        </a>
 
     </section>
 
+    <!-- IMPORTANT INFORMATION -->
 
     <section class="info-panel">
 
@@ -766,6 +807,7 @@ body {
 
     </section>
 
+    <!-- FOOTER -->
 
     <footer class="footer">
 
@@ -774,7 +816,6 @@ body {
     </footer>
 
 </div>
-
 
 <script>
 
@@ -787,7 +828,6 @@ window.addEventListener("load", function() {
     }, 600);
 
 });
-
 
 // PARTICLES
 
@@ -809,7 +849,6 @@ for(let i = 0; i < 35; i++) {
 
 }
 
-
 // MOUSE FOLLOWING GLOW
 
 const cursorGlow = document.getElementById("cursor-glow");
@@ -820,7 +859,6 @@ document.addEventListener("mousemove", function(e) {
     cursorGlow.style.top = e.clientY + "px";
 
 });
-
 
 // CARD MOUSE GLOW
 
@@ -839,7 +877,6 @@ document.querySelectorAll(".card").forEach(card => {
     });
 
 });
-
 
 // 3D CARD TILT
 
@@ -868,9 +905,7 @@ if(window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
         });
 
         card.addEventListener("mouseleave", function() {
-
             card.style.transform = "";
-
         });
 
     });

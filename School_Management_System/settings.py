@@ -11,21 +11,35 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-m@u4wg)n&*2lx78^i7n3o@7ya*n%_9tg)j*+36506ka59^@hwk'
+# SECRET_KEY = 'django-insecure-m@u4wg)n&*2lx78^i7n3o@7ya*n%_9tg)j*+36506ka59^@hwk'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# # SECURITY WARNING: don't run with debug turned on in production!
+# DEBUG = True
 
-ALLOWED_HOSTS = []
+# ALLOWED_HOSTS = []
+
+
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+
+
+DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
+
+ALLOWED_HOSTS = os.getenv(
+    "DJANGO_ALLOWED_HOSTS", ""
+).split(",")
 
 
 # Application definition
@@ -45,6 +59,7 @@ INSTALLED_APPS = [
     'homework',
     'notices',
     'expenses',
+    'meetings',
 ]
 
 MIDDLEWARE = [

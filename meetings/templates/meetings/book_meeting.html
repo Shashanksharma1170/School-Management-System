@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Parent Teacher Meeting | School ERP</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 45px 25px;
+            background: #080d1b;
+            color: #f8fafc;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.23;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            background: #2563eb;
+            top: -150px;
+            left: -100px;
+        }
+
+        body::after {
+            background: #9333ea;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0) scale(1);
+            }
+            to {
+                transform: translate(70px, 50px) scale(1.2);
+            }
+        }
+
+        /* Container */
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            animation: pageEnter 0.9s ease forwards;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 15px;
+            background: rgba(59,130,246,0.13);
+            border: 1px solid rgba(96,165,250,0.3);
+            border-radius: 30px;
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 span {
+            background: linear-gradient(90deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Form Card */
+
+        .form-card {
+            position: relative;
+            padding: 32px;
+            border-radius: 23px;
+            background: rgba(15,23,42,0.82);
+            border: 1px solid rgba(148,163,184,0.16);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+            overflow: hidden;
+        }
+
+        .form-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 10%;
+            width: 80%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #60a5fa, #c084fc, transparent);
+        }
+
+        /* Form Heading */
+
+        .form-heading {
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-description {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .heading-icon {
+            display: inline-flex;
+            width: 42px;
+            height: 42px;
+            justify-content: center;
+            align-items: center;
+            background: rgba(59,130,246,0.15);
+            border: 1px solid rgba(96,165,250,0.2);
+            border-radius: 12px;
+            font-size: 21px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* Form Grid */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 23px 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Input Fields */
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid rgba(148,163,184,0.2);
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+            color: #f1f5f9;
+            background: rgba(30,41,59,0.75);
+            transition: all 0.3s ease;
+            color-scheme: dark;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #64748b;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #60a5fa;
+            background: rgba(30,58,138,0.18);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.15),
+                        0 0 18px rgba(59,130,246,0.08);
+            transform: translateY(-2px);
+        }
+
+        select option {
+            background: #1e293b;
+            color: white;
+        }
+
+        textarea {
+            min-height: 125px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        /* Error Messages */
+
+        .error-box {
+            background: rgba(239,68,68,0.12);
+            color: #fca5a5;
+            border: 1px solid rgba(239,68,68,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 12px;
+        }
+
+        .errorlist {
+            color: #fca5a5;
+            font-size: 11px;
+            list-style: none;
+            line-height: 1.7;
+        }
+
+        /* Information Box */
+
+        .info {
+            background: rgba(59,130,246,0.09);
+            border: 1px solid rgba(96,165,250,0.2);
+            border-left: 4px solid #3b82f6;
+            color: #bfdbfe;
+            padding: 17px;
+            border-radius: 10px;
+            margin-top: 28px;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .info strong {
+            color: #60a5fa;
+        }
+
+        /* Buttons */
+
+        .buttons {
+            display: flex;
+            gap: 13px;
+            margin-top: 27px;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn,
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px 22px;
+            border: none;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn {
+            color: white;
+            background: linear-gradient(110deg, #2563eb, #7c3aed);
+            box-shadow: 0 7px 25px rgba(37,99,235,0.25);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(124,58,237,0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.97);
+        }
+
+        .back-btn {
+            background: rgba(148,163,184,0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(148,163,184,0.2);
+        }
+
+        .back-btn:hover {
+            background: rgba(148,163,184,0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 27px;
+            color: #475569;
+            font-size: 11px;
+        }
+
+        /* Responsive */
+
+        @media(max-width: 650px) {
+
+            body {
+                padding: 25px 15px;
+            }
+
+            .form-card {
+                padding: 21px;
+                border-radius: 17px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 19px;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .submit-btn,
+            .back-btn {
+                width: 100%;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="tag">✦ SCHOOL ERP / MEETINGS</div>
+
+        <h1>Book a <span>Meeting</span></h1>
+
+        <p>
+            Connect with teachers and schedule a discussion about your child's progress.
+        </p>
+
+    </div>
+
+    <div class="form-card">
+
+        <h2 class="form-heading">
+            <span class="heading-icon">🤝</span>
+            Parent-Teacher Meeting Request
+        </h2>
+
+        <p class="form-description">
+            Fill in the details below to request a meeting with your child's teacher.
+        </p>
+
+        {% if form.non_field_errors %}
+            <div class="error-box">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                {% for field in form %}
+
+                    <div class="form-group {% if field.name == 'purpose' %}full-width{% endif %}">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="errorlist">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="info">
+                <strong>✦ Important Notice</strong><br>
+                Your meeting request will remain pending until
+                the teacher approves or rejects it. Please provide
+                accurate details while submitting your request.
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="submit-btn">
+                    ✦ Submit Meeting Request
+                </button>
+
+                <a href="{% url 'my_meetings' %}" class="back-btn">
+                    📅 My Meetings
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+        SCHOOL ERP SYSTEM • PARENT-TEACHER COMMUNICATION
+    </div>
+
+</div>
+
+</body>
+</html>

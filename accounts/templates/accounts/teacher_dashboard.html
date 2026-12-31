@@ -810,6 +810,62 @@ body::after {
 }
 
 
+
+
+.meeting-request-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
+    background-size: 200% 200%;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 6px 22px rgba(99,102,241,0.25);
+    animation: meetingGradient 4s ease infinite, meetingEnter 0.7s ease both;
+    transition: 0.35s ease;
+}
+
+.meeting-request-btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(99,102,241,0.45);
+}
+
+.meeting-request-btn:active {
+    transform: scale(0.97);
+}
+
+@keyframes meetingGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes meetingEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .meeting-request-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+
 </style>
 </head>
 
@@ -940,6 +996,12 @@ body::after {
             <a href="{% url 'exam_result_report' %}">
                 View Exam Results →
             </a>
+
+            <a href="{% url 'teacher_meetings' %}" class="meeting-request-btn">
+    <span>📩</span>
+    Parent Meeting Requests
+    <span>→</span>
+</a>
 
         </div>
 

@@ -58,6 +58,7 @@ urlpatterns = [
     path('notices/', include('notices.urls')),
     path('fees/', include('fees.urls')),
     path('expenses/', include('expenses.urls')),
+    path('meetings/', include('meetings.urls')),
 ]
 
 
